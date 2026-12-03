@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,92 +7,67 @@
 <title>ScholarGuide | Scholarship Eligibility Assistant</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#1d2939}
-header{background:#123b65;color:white;padding:28px 7%;text-align:center}
-header h1{margin:0;font-size:32px}
-header p{margin:10px 0 0}
-main{max-width:1050px;margin:28px auto;padding:0 16px}
-.card{background:white;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 14px #0000000c}
-h2{color:#123b65;margin-top:0}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#202b3c}
+header{background:#172c50;color:white;padding:25px 7%}
+header h1{margin:0 0 8px}
+header p{margin:0;color:#dbe5f5}
+main{max-width:1100px;margin:25px auto;padding:0 18px}
+.panel{background:white;border-radius:12px;padding:22px;margin-bottom:22px;box-shadow:0 3px 14px #172c5010}
+h2{margin-top:0;color:#172c50}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px}
-input,select{width:100%;padding:11px;border:1px solid #ccd5df;border-radius:7px;background:white}
-button{background:#1769aa;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;font-weight:bold}
-button:hover{background:#0e4f85}
-.secondary{background:#e8f1f8;color:#123b65}
-.scheme{border:1px solid #dce4ed;padding:16px;border-radius:9px;margin:12px 0}
-.scheme h3{margin:0 0 8px;color:#123b65}
-.tag{display:inline-block;background:#e8f1f8;color:#174c78;padding:4px 8px;border-radius:5px;font-size:12px;margin:3px}
-.status{font-weight:bold;color:#9a5b00}
-small{color:#596579}
-footer{text-align:center;padding:25px;color:#657386}
+input,select{width:100%;padding:11px;border:1px solid #ccd3df;border-radius:7px;background:white}
+button{background:#2456a6;color:white;border:0;border-radius:7px;padding:12px 18px;cursor:pointer;font-weight:bold}
+button:hover{background:#173d7c}
+.actions{margin-top:18px}
+.scheme{border:1px solid #e0e5ed;padding:17px;border-radius:9px;margin:12px 0}
+.scheme h3{margin:0 0 8px;color:#193e75}
+.meta{font-size:13px;color:#64748b;margin-bottom:10px}
+.status{display:inline-block;background:#fff1d6;color:#815300;padding:6px 9px;border-radius:5px;font-size:12px;font-weight:bold}
+.scheme a{color:#2456a6}
+.small{font-size:13px;color:#64748b}
+#results{margin-top:15px}
+.counter{font-size:14px;color:#52627a;margin-bottom:15px}
+footer{text-align:center;padding:25px;color:#68778c;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>ScholarGuide</h1>
-<p>Government Scholarship and Education Assistance Eligibility Assistant</p>
+<p>Find government scholarships and educational assistance opportunities.</p>
 </header>
 
 <main>
-<section class="card">
-<h2>Find Government Scholarships</h2>
-<p>Enter your educational and personal details to explore relevant government scholarship and education assistance opportunities.</p>
+<section class="panel">
+<h2>Student Profile</h2>
+<p class="small">Enter details to explore scheme criteria. Do not enter Aadhaar, bank details, passwords or OTPs.</p>
 
-<form id="profileForm">
-<div class="form-grid">
+<form id="profile">
+<div class="formgrid">
 
-<div><label for="domicile">State of domicile</label>
-<select id="domicile" required>
-<option value="">Select state</option>
-<option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
-<option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
-<option>Goa</option><option>Gujarat</option><option>Haryana</option>
-<option>Himachal Pradesh</option><option>Jharkhand</option>
-<option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
-<option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
-<option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
-<option>Punjab</option><option>Rajasthan</option><option>Sikkim</option>
-<option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
-<option>Uttar Pradesh</option><option>Uttarakhand</option>
-<option>West Bengal</option><option>Delhi</option>
-<option>Jammu and Kashmir</option><option>Ladakh</option>
-</select></div>
+<div><label>Domicile state</label>
+<select id="domicile" required class="states"></select></div>
 
-<div><label for="studyState">State where you study</label>
-<select id="studyState" required>
-<option value="">Select state</option>
-<option>Andhra Pradesh</option><option>Assam</option><option>Bihar</option>
-<option>Karnataka</option><option>Kerala</option><option>Maharashtra</option>
-<option>Tamil Nadu</option><option>Telangana</option><option>Delhi</option>
-<option>Other</option>
-</select></div>
+<div><label>State where you study</label>
+<select id="studyState" required class="states"></select></div>
 
-<div><label for="level">Education level</label>
+<div><label>Education level</label>
 <select id="level" required>
 <option value="">Select level</option>
 <option>School</option><option>ITI / Vocational</option>
-<option>Diploma / Polytechnic</option><option>UG</option>
-<option>PG</option><option>PhD / Research</option>
+<option>Diploma / Polytechnic</option><option>Undergraduate</option>
+<option>Postgraduate</option><option>PhD / Research</option>
 </select></div>
 
-<div><label for="course">Class / Course</label>
-<input id="course" placeholder="e.g. Class 10, BA, BTech">
-</div>
+<div><label>Class / Course name</label>
+<input id="course" placeholder="e.g. Class 12, B.Com, B.Tech"></div>
 
-<div><label for="year">Current year / class</label>
-<select id="year">
-<option value="">Select</option>
-<option>Class 1–5</option><option>Class 6–8</option>
-<option>Class 9</option><option>Class 10</option>
-<option>Class 11</option><option>Class 12</option>
-<option>First year</option><option>Second year</option>
-<option>Third year</option><option>Fourth year</option>
-<option>Final year</option><option>Other</option>
-</select></div>
+<div><label>Current year / class</label>
+<input id="year" placeholder="e.g. Class 12 / First year"></div>
 
-<div><label for="community">Community category</label>
-<select id="community" required>
+<div><label>Community category</label>
+<select id="community">
 <option value="">Select category</option>
 <option>General</option><option>EWS</option><option>SC</option>
 <option>SCA</option><option>ST</option><option>OBC</option>
@@ -99,162 +75,325 @@ footer{text-align:center;padding:25px;color:#657386}
 <option>DNC</option><option>Other / Not sure</option>
 </select></div>
 
-<div><label for="gender">Gender</label>
-<select id="gender" required>
-<option value="">Select</option><option>Female</option>
-<option>Male</option><option>Transgender</option>
-<option>Prefer not to say</option>
+<div><label>Gender</label>
+<select id="gender">
+<option value="">Prefer not to specify</option>
+<option>Female</option><option>Male</option><option>Transgender</option>
 </select></div>
 
-<div><label for="income">Annual family income (₹)</label>
-<input id="income" type="number" min="0" placeholder="Enter annual income" required>
-</div>
+<div><label>Date of birth</label>
+<input id="dob" type="date"></div>
 
-<div><label for="disability">Person with benchmark disability?</label>
-<select id="disability"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+<div><label>Annual family income (₹)</label>
+<input id="income" type="number" min="0" placeholder="Enter exact annual income"></div>
 
-<div><label for="marks">Previous qualifying exam marks (%)</label>
-<input id="marks" type="number" min="0" max="100" step="0.01" placeholder="Enter percentage">
-</div>
-
-<div><label for="institution">Institution type</label>
-<select id="institution">
-<option value="">Select</option><option>Government</option>
-<option>Government-aided</option><option>Private</option>
-<option>Central institution</option><option>Other</option>
+<div><label>Disability status</label>
+<select id="disability">
+<option value="">Prefer not to specify</option>
+<option>No</option><option>Yes</option>
 </select></div>
 
-<div><label for="status">Application type</label>
-<select id="status"><option>Fresh</option><option>Renewal</option></select></div>
+<div><label>Disability percentage (if applicable)</label>
+<input id="disabilityPercent" type="number" min="0" max="100"></div>
+
+<div><label>Previous qualifying examination</label>
+<input id="exam" placeholder="e.g. Class 12 / UG"></div>
+
+<div><label>Previous qualifying marks (%)</label>
+<input id="marks" type="number" min="0" max="100" step="0.01"></div>
+
+<div><label>Institution name</label>
+<input id="institution"></div>
+
+<div><label>Institution type</label>
+<select id="institutionType">
+<option value="">Select</option>
+<option>Government</option><option>Government-aided</option>
+<option>Private</option><option>Other</option>
+</select></div>
+
+<div><label>First graduate in family?</label>
+<select id="firstGraduate">
+<option value="">Select</option><option>Yes</option><option>No</option>
+</select></div>
+
+<div><label>Application type</label>
+<select id="applicationType">
+<option value="">Select</option><option>Fresh</option><option>Renewal</option>
+</select></div>
 
 </div>
-<br>
-<button type="submit">Find Scholarship Opportunities</button>
-<button type="reset" class="secondary">Clear Form</button>
+<div class="actions">
+<button type="submit">Check available scheme information</button>
+</div>
 </form>
+<div id="profileMessage" class="small"></div>
 </section>
 
-<section class="card" id="resultsSection" hidden>
-<h2>Scholarship Results</h2>
-<p id="resultSummary"></p>
+<section class="panel">
+<h2>Browse Scheme Catalogue</h2>
+<p class="small">Search by scheme name, department or education level.</p>
+
+<div class="formgrid">
+<div><label>Search schemes</label>
+<input id="search" placeholder="Search scheme or department..."></div>
+<div><label>Government category</label>
+<select id="government">
+<option value="All">All catalogue entries</option>
+<option value="Central">Central Government / NSP</option>
+<option value="Tamil Nadu">Tamil Nadu / TNSSP</option>
+</select></div>
+</div>
+<div class="counter" id="count"></div>
 <div id="results"></div>
-</section>
-
-<section class="card">
-<h2>Important Information</h2>
-<p>ScholarGuide is a project prototype. Scheme names are provided for discovery. Eligibility, current availability, benefits and deadlines must be checked against the relevant official government notification before applying.</p>
 </section>
 </main>
 
-<footer>ScholarGuide | Government Scholarship Discovery Project</footer>
+<footer>ScholarGuide | Always verify scheme conditions through official government guidelines.</footer>
 
 <script>
-const schemes = [
-["PM-USP Central Sector Scheme of Scholarship for College and University Students","Central","UG","Merit-based scholarship. Class XII performance, family income, regular course and other conditions must be checked.","https://scholarships.gov.in/"],
-["PM-USP Special Scholarship Scheme for Jammu and Kashmir and Ladakh","Central","UG","For eligible students from J&K and Ladakh pursuing higher education, subject to scheme conditions.","https://www.aicte-india.org/"],
-["Ishan Uday Special Scholarship Scheme","Central","UG","For eligible students from the North Eastern Region pursuing higher education.","https://scholarships.gov.in/"],
-["National Scholarship for Postgraduate Studies","Central","PG","Postgraduate scholarship opportunity. Current eligibility and notification must be checked.","https://scholarships.gov.in/"],
-["National Means-cum-Merit Scholarship","Central","School","Scholarship opportunity for eligible school students. Class, income and examination conditions apply.","https://scholarships.gov.in/"],
-["Pre-Matric Scholarship for Students with Disabilities","Central","School","For eligible students with disabilities. Class, disability and income conditions apply.","https://scholarships.gov.in/"],
-["Post-Matric Scholarship for Students with Disabilities","Central","ITI / Vocational","For eligible students with disabilities pursuing post-matric education. Verify the applicable course rules.","https://scholarships.gov.in/"],
-["Top Class Education for Students with Disabilities","Central","UG","Higher education assistance for eligible students with disabilities.","https://scholarships.gov.in/"],
-["Top Class Education for SC Students","Central","UG","Higher education assistance for eligible SC students in notified institutions.","https://scholarships.gov.in/"],
-["National Fellowship and Scholarship for Higher Education of ST Students","Central","PG","Higher education support for eligible ST students. Fellowship and scholarship provisions differ.","https://tribal.nic.in/"],
-["PM YASASVI Top Class Education in Schools","Central","School","For eligible OBC, EBC and DNT students. School and income conditions apply.","https://scholarships.gov.in/"],
-["PM YASASVI Top Class Education in College","Central","UG","For eligible OBC, EBC and DNT students in notified institutions.","https://scholarships.gov.in/"],
-["AICTE Pragati Scholarship – Technical Degree","Central","UG","Technical education scholarship for eligible girl students, subject to AICTE rules.","https://www.aicte-india.org/"],
-["AICTE Pragati Scholarship – Technical Diploma","Central","Diploma / Polytechnic","Technical diploma scholarship for eligible girl students, subject to AICTE rules.","https://www.aicte-india.org/"],
-["AICTE Saksham Scholarship – Technical Degree","Central","UG","Technical education scholarship for eligible students with disabilities.","https://www.aicte-india.org/"],
-["AICTE Saksham Scholarship – Technical Diploma","Central","Diploma / Polytechnic","Technical diploma scholarship for eligible students with disabilities.","https://www.aicte-india.org/"],
-["AICTE Swanath Scholarship – Technical Degree","Central","UG","Technical education support for eligible students under the Swanath scheme.","https://www.aicte-india.org/"],
-["AICTE Swanath Scholarship – Technical Diploma","Central","Diploma / Polytechnic","Technical diploma support for eligible students under the Swanath scheme.","https://www.aicte-india.org/"],
-["PM Scholarship for CAPF and Assam Rifles Wards","Central","UG","For eligible wards and widows under the relevant CAPF and Assam Rifles categories.","https://scholarships.gov.in/"],
-["PM Scholarship for Wards of State/UT Police Personnel Martyred in Terror/Naxal Attacks","Central","UG","For eligible wards of police personnel who died in specified circumstances.","https://scholarships.gov.in/"],
-["PM Scholarship Scheme for Ministry of Railways Wards","Central","UG","For eligible wards of railway personnel under scheme conditions.","https://scholarships.gov.in/"],
-["Financial Assistance to Beedi/Cine/IOMC/LSDM Workers' Wards – Pre-Matric","Central","School","Education assistance for eligible children of specified workers.","https://scholarships.gov.in/"],
-["Financial Assistance to Beedi/Cine/IOMC/LSDM Workers' Wards – Post-Matric","Central","UG","Education assistance for eligible children of specified workers.","https://scholarships.gov.in/"],
-["Free Coaching for SC/OBC and PM CARES Children","Central","UG","Coaching assistance for eligible beneficiaries under applicable guidelines.","https://socialjustice.gov.in/"],
-["NEC Financial Support for Students of North Eastern Region","Central","UG","Financial support for eligible students from the North Eastern Region.","https://necouncil.gov.in/"],
-["ICAR National Talent Scholarship – UG","Central","UG","Agricultural education scholarship. Verify current ICAR notification and conditions.","https://icar.org.in/"],
-["ICAR Postgraduate Scholarship","Central","PG","Postgraduate scholarship opportunity under ICAR rules.","https://icar.org.in/"],
-["ICAR National Talent Scholarship – PG","Central","PG","Postgraduate support under applicable ICAR rules.","https://icar.org.in/"],
-["ICAR Junior and Senior Research Fellowships","Central","PhD / Research","Research fellowship opportunities under ICAR notifications.","https://icar.org.in/"],
-["Stipend Scheme for UG and PG Studies at Indian Statistical Institute","Central","UG","Stipend support subject to institute admission and applicable rules.","https://www.isical.ac.in/"],
-["National Renewable Energy Fellowship","Central","PhD / Research","Research fellowship listing. Verify current scheme status and official notification.","https://mnre.gov.in/"],
-
-["Post-Matric Scholarship – Adi Dravidar Welfare","Tamil Nadu","UG","Education assistance for eligible Adi Dravidar students. Course and income rules apply.","https://ssp.tn.gov.in/"],
-["Special Post-Matric Scholarship – Adi Dravidar Welfare","Tamil Nadu","UG","Special post-matric assistance. Verify current department rules.","https://ssp.tn.gov.in/"],
-["Higher Education Special Scholarship – Adi Dravidar Welfare","Tamil Nadu","UG","Higher education assistance for eligible students under state rules.","https://ssp.tn.gov.in/"],
-["Free Education UG Scholarship – Adi Dravidar Welfare","Tamil Nadu","UG","Free education assistance for eligible students. Institution and course conditions apply.","https://ssp.tn.gov.in/"],
-["Free Education PG Scholarship – Adi Dravidar Welfare","Tamil Nadu","PG","Postgraduate education assistance subject to current state rules.","https://ssp.tn.gov.in/"],
-["Tuition Fee Concession – Adi Dravidar Welfare","Tamil Nadu","UG","Tuition fee support for eligible students. Verify institution and beneficiary conditions.","https://ssp.tn.gov.in/"],
-["Post-Matric Scholarship – Tribal Welfare","Tamil Nadu","UG","Post-matric education assistance for eligible ST students.","https://ssp.tn.gov.in/"],
-["Higher Education Special Scholarship – Tribal Welfare","Tamil Nadu","UG","Higher education assistance for eligible ST students under state rules.","https://ssp.tn.gov.in/"],
-["Free Education UG Scholarship – Tribal Welfare","Tamil Nadu","UG","UG education assistance for eligible ST students.","https://ssp.tn.gov.in/"],
-["Free Education PG Scholarship – Tribal Welfare","Tamil Nadu","PG","PG education assistance for eligible ST students.","https://ssp.tn.gov.in/"],
-["Tuition Fee Concession – Tribal Welfare","Tamil Nadu","UG","Tuition fee assistance for eligible ST students.","https://ssp.tn.gov.in/"],
-["Post-Matric Scholarship – BC Welfare","Tamil Nadu","UG","Post-matric assistance for eligible BC students. Community and income rules apply.","https://ssp.tn.gov.in/"],
-["Free Education Scholarship – BC Welfare","Tamil Nadu","UG","Education assistance for eligible BC students under current state conditions.","https://ssp.tn.gov.in/"],
-["Post-Matric Scholarship – MBC/DNC Welfare","Tamil Nadu","UG","Post-matric assistance for eligible MBC/DNC students.","https://ssp.tn.gov.in/"],
-["Free Education Scholarship – MBC/DNC Welfare","Tamil Nadu","UG","Education assistance for eligible MBC/DNC students.","https://ssp.tn.gov.in/"],
-["Post-Matric Scholarship – Classes XI–XII – Adi Dravidar Welfare","Tamil Nadu","School","School-level post-matric assistance for eligible students.","https://ssp.tn.gov.in/"],
-["Pre-Matric Scholarship – Classes IX–X – Adi Dravidar Welfare","Tamil Nadu","School","Pre-matric assistance for eligible students in Classes IX–X.","https://ssp.tn.gov.in/"],
-["State Girls Incentive – Classes III–VIII – Adi Dravidar Welfare","Tamil Nadu","School","Incentive scheme listing for eligible girl students. Verify current rules.","https://ssp.tn.gov.in/"],
-["Pre-Matric Scholarship for Children of Persons in Uncleaned Occupations","Tamil Nadu","School","Pre-matric assistance for eligible children under the applicable scheme.","https://ssp.tn.gov.in/"],
-["Special Post-Matric Scholarship – Classes XI–XII – Adi Dravidar Welfare","Tamil Nadu","School","Special assistance for eligible students in Classes XI–XII.","https://ssp.tn.gov.in/"],
-["Pre-Matric Scholarship – Classes IX–X – Tribal Welfare","Tamil Nadu","School","Pre-matric assistance for eligible ST students.","https://ssp.tn.gov.in/"],
-["Girls Incentive – Classes III–VIII – Tribal Welfare","Tamil Nadu","School","Incentive listing for eligible girl students. Verify current rules.","https://ssp.tn.gov.in/"],
-["Post-Matric Scholarship – Classes XI–XII – Tribal Welfare","Tamil Nadu","School","Post-matric assistance for eligible ST students in Classes XI–XII.","https://ssp.tn.gov.in/"],
-["Pre-Matric Scholarship – Classes IX–X – BC Welfare","Tamil Nadu","School","Pre-matric assistance for eligible BC students.","https://ssp.tn.gov.in/"],
-["Pre-Matric Scholarship – Classes IX–X – MBC/DNC Welfare","Tamil Nadu","School","Pre-matric assistance for eligible MBC/DNC students.","https://ssp.tn.gov.in/"],
-["Muslim Girls Educational Scheme – Classes III–VIII – Waqf Board","Tamil Nadu","School","Educational assistance listing for eligible Muslim girl students. Verify current status.","https://www.tnwakfboard.tn.gov.in/"],
-["Rural Girls Incentive – Classes III–VI – Minorities Welfare","Tamil Nadu","School","Incentive listing for eligible rural girl students. Verify current notification.","https://ssp.tn.gov.in/"]
+const states = [
+"Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh",
+"Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka",
+"Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram",
+"Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu",
+"Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"
 ];
 
-const form=document.getElementById("profileForm");
-form.addEventListener("submit",function(event){
- event.preventDefault();
- const p={
-  domicile:document.getElementById("domicile").value,
-  studyState:document.getElementById("studyState").value,
-  level:document.getElementById("level").value,
-  community:document.getElementById("community").value,
-  gender:document.getElementById("gender").value,
-  income:Number(document.getElementById("income").value),
-  disability:document.getElementById("disability").value
- };
- const matching=schemes.filter(s=>{
-  const regionMatch=s[1]==="Central" || p.domicile==="Tamil Nadu";
-  const levelMatch=s[2]===p.level || (p.level==="ITI / Vocational" && s[2]==="Diploma / Polytechnic");
-  return regionMatch && levelMatch;
- });
- const results=document.getElementById("results");
- results.innerHTML="";
- document.getElementById("resultSummary").textContent=
-  matching.length+" scheme listings match your selected education level and government coverage. This is a preliminary discovery list, not a confirmed eligibility decision.";
- matching.forEach(s=>{
-  const div=document.createElement("div");
-  div.className="scheme";
-  const heading=document.createElement("h3");
-  heading.textContent=s[0];
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent=s[1]+" Government";
-  const desc=document.createElement("p");
-  desc.textContent=s[3];
-  const status=document.createElement("p");
-  status.className="status";
-  status.textContent="Eligibility not yet verified";
-  const link=document.createElement("a");
-  link.href=s[4];link.target="_blank";link.rel="noopener noreferrer";
-  link.textContent="Visit official portal";
-  div.append(heading,tag,desc,status,link);
-  results.appendChild(div);
- });
- if(matching.length===0)results.textContent="No listings found for this education level in the current catalogue.";
- document.getElementById("resultsSection").hidden=false;
- document.getElementById("resultsSection").scrollIntoView({behavior:"smooth"});
+document.querySelectorAll(".states").forEach(select=>{
+ select.innerHTML='<option value="">Select state</option>'+
+ states.map(s=>`<option>${s}</option>`).join("");
 });
+
+const central = [
+"PM Scholarship for wards of State/UT police personnel martyred in terror/Naxal attacks",
+"PM Scholarship for CAPF and Assam Rifles wards",
+"AICTE Swanath Scholarship – Technical Degree",
+"PM-USP Special Scholarship Scheme for J&K and Ladakh",
+"AICTE Pragati Scholarship – Technical Degree",
+"AICTE Pragati Scholarship – Technical Diploma",
+"AICTE Saksham Scholarship – Technical Diploma",
+"AICTE Saksham Scholarship – Technical Degree",
+"AICTE Swanath Scholarship – Technical Diploma",
+"Ishan Uday Special Scholarship Scheme for North Eastern Region",
+"National Scholarship for Postgraduate Studies",
+"Financial Assistance to Beedi/Cine/IOMC/LSDM Workers' Wards – Post-Matric",
+"Financial Assistance to Beedi/Cine/IOMC/LSDM Workers' Wards – Pre-Matric",
+"PM YASASVI Top Class Education in Schools for OBC/EBC/DNT",
+"PM YASASVI Top Class Education in College for OBC/EBC/DNT",
+"National Renewable Energy Fellowship",
+"Stipend Scheme for UG and PG Studies at Indian Statistical Institute",
+"ICAR National Talent Scholarship – UG",
+"ICAR Postgraduate Scholarship",
+"ICAR National Talent Scholarship – PG",
+"ICAR Junior and Senior Research Fellowships",
+"Top Class Education for SC Students",
+"Free Coaching for SC/OBC and PM CARES Children",
+"Top Class Education for Students with Disabilities",
+"Pre-Matric Scholarship for Students with Disabilities",
+"Post-Matric Scholarship for Students with Disabilities",
+"National Means-cum-Merit Scholarship",
+"PM-USP Central Sector Scholarship for College and University Students",
+"National Fellowship and Scholarship for Higher Education of ST Students",
+"NEC Financial Support for Students of North Eastern Region",
+"PM Scholarship Scheme for Ministry of Railways wards"
+];
+
+const tn = [
+["Post-Matric Scholarship","Adi Dravidar Welfare"],
+["Special Post-Matric Scholarship","Adi Dravidar Welfare"],
+["Higher Education Special Scholarship","Adi Dravidar Welfare"],
+["Free Education UG Scholarship","Adi Dravidar Welfare"],
+["Free Education PG Scholarship","Adi Dravidar Welfare"],
+["Tuition Fee Concession","Adi Dravidar Welfare"],
+["Post-Matric Scholarship","Tribal Welfare"],
+["Higher Education Special Scholarship","Tribal Welfare"],
+["Free Education UG Scholarship","Tribal Welfare"],
+["Free Education PG Scholarship","Tribal Welfare"],
+["Tuition Fee Concession","Tribal Welfare"],
+["Post-Matric Scholarship","BC Welfare"],
+["Free Education Scholarship","BC Welfare"],
+["Post-Matric Scholarship","MBC/DNC Welfare"],
+["Free Education Scholarship","MBC/DNC Welfare"],
+["Post-Matric Scholarship – Classes XI–XII","Adi Dravidar Welfare"],
+["Pre-Matric Scholarship – Classes IX–X","Adi Dravidar Welfare"],
+["State Girls Incentive – Classes III–VIII","Adi Dravidar Welfare"],
+["Pre-Matric Scholarship for children of persons in uncleaned occupations – Classes I–X","Adi Dravidar Welfare"],
+["Special Post-Matric Scholarship – Classes XI–XII","Adi Dravidar Welfare"],
+["Pre-Matric Scholarship – Classes IX–X","Tribal Welfare"],
+["Girls Incentive – Classes III–VIII","Tribal Welfare"],
+["Post-Matric Scholarship – Classes XI–XII","Tribal Welfare"],
+["Pre-Matric Scholarship – Classes IX–X","BC Welfare"],
+["Pre-Matric Scholarship – Classes IX–X","MBC/DNC Welfare"],
+["Muslim Girls Educational Scheme – Classes III–VIII","Waqf Board"],
+["Rural Girls Incentive – Classes III–VI","Minorities Welfare"]
+];
+
+const schemes = [
+ ...central.map((name,i)=>({
+  id:"C"+(i+1),name,government:"Central",
+  department:"Central Government",
+  url:"https://scholarships.gov.in/",
+  verified:false,rules:null
+ })),
+ ...tn.map((item,i)=>({
+  id:"T"+(i+1),name:item[0],government:"Tamil Nadu",
+  department:"TNSSP "+item[1],
+  url:"https://ssp.tn.gov.in/",
+  verified:false,rules:null
+ }))
+];
+
+// Add verified eligibility rules to an individual record only
+// after checking its current official scheme guidelines.
+// Example structure:
+// schemes[0].verified = true;
+// schemes[0].rules = {
+//   levels:["Undergraduate"],
+//   communities:["SC"],
+//   minMarks:60,
+//   maxIncome:250000,
+//   domicile:["Tamil Nadu"]
+// };
+
+function assess(scheme,profile){
+ if(!scheme.verified || !scheme.rules) return "Not yet verified";
+
+ const r=scheme.rules;
+ const unknown=[];
+
+ function check(field,value,allowed){
+  if(!allowed) return;
+  if(value===""){unknown.push(field);return;}
+  if(!allowed.includes(value)) return false;
+  return true;
+ }
+
+ const level=check("Education level",profile.level,r.levels);
+ if(level===false) return "Not eligible";
+ if(level===undefined) unknown.push("Education level");
+
+ const community=check("Community",profile.community,r.communities);
+ if(community===false) return "Not eligible";
+
+ const gender=check("Gender",profile.gender,r.genders);
+ if(gender===false) return "Not eligible";
+
+ if(r.domicile && profile.domicile &&
+    !r.domicile.includes(profile.domicile)) return "Not eligible";
+
+ if(r.domicile && !profile.domicile) unknown.push("Domicile");
+
+ if(r.maxIncome!=null){
+  if(profile.income==="") unknown.push("Family income");
+  else if(Number(profile.income)>r.maxIncome) return "Not eligible";
+ }
+
+ if(r.minMarks!=null){
+  if(profile.marks==="") unknown.push("Previous marks");
+  else if(Number(profile.marks)<r.minMarks) return "Not eligible";
+ }
+
+ if(r.minAge!=null || r.maxAge!=null){
+  if(!profile.dob) unknown.push("Date of birth");
+  else{
+   const birth=new Date(profile.dob);
+   const today=new Date();
+   let age=today.getFullYear()-birth.getFullYear();
+   const m=today.getMonth()-birth.getMonth();
+   if(m<0 || (m===0 && today.getDate()<birth.getDate())) age--;
+   if(r.minAge!=null && age<r.minAge) return "Not eligible";
+   if(r.maxAge!=null && age>r.maxAge) return "Not eligible";
+  }
+ }
+
+ return unknown.length ? "Possibly eligible" : "Eligible";
+}
+
+function getProfile(){
+ return {
+ domicile:document.getElementById("domicile").value,
+ studyState:document.getElementById("studyState").value,
+ level:document.getElementById("level").value,
+ course:document.getElementById("course").value,
+ year:document.getElementById("year").value,
+ community:document.getElementById("community").value,
+ gender:document.getElementById("gender").value,
+ dob:document.getElementById("dob").value,
+ income:document.getElementById("income").value,
+ disability:document.getElementById("disability").value,
+ marks:document.getElementById("marks").value,
+ exam:document.getElementById("exam").value,
+ institution:document.getElementById("institution").value,
+ institutionType:document.getElementById("institutionType").value,
+ firstGraduate:document.getElementById("firstGraduate").value,
+ applicationType:document.getElementById("applicationType").value
+ };
+}
+
+let profile=null;
+let checked=false;
+
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const government=document.getElementById("government").value;
+ const filtered=schemes.filter(s=>
+  (government==="All" || s.government===government) &&
+  (s.name+" "+s.department).toLowerCase().includes(query)
+ );
+
+ document.getElementById("count").textContent=
+ `Showing ${filtered.length} of ${schemes.length} catalogue entries.`;
+
+ const groups={
+  "Eligible":[],
+  "Possibly eligible":[],
+  "Not eligible":[],
+  "Not yet verified":[]
+ };
+
+ filtered.forEach(s=>{
+  const status=checked ? assess(s,profile) : "Not yet verified";
+  groups[status].push(s);
+ });
+
+ document.getElementById("results").innerHTML=
+ Object.entries(groups).map(([status,items])=>{
+  if(!items.length) return "";
+  return `<h3>${status} (${items.length})</h3>`+
+   items.map(s=>`
+    <article class="scheme">
+     <h3>${escapeHTML(s.name)}</h3>
+     <div class="meta">${escapeHTML(s.government)} Government · ${escapeHTML(s.department)}</div>
+     <span class="status">${status}</span>
+     <p class="small">${s.verified
+      ?"Assessment based on recorded rules. Confirm the official guidelines."
+      :"Catalogue entry – detailed official rules need verification. Eligibility matching is not yet available for this entry."}</p>
+     <a href="${s.url}" target="_blank" rel="noopener">Visit official portal ↗</a>
+    </article>`).join("");
+ }).join("");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+document.getElementById("profile").addEventListener("submit",e=>{
+ e.preventDefault();
+ profile=getProfile();
+ checked=true;
+ document.getElementById("profileMessage").textContent=
+ "Profile checked. Only schemes with verified rules can receive eligibility assessments. Unverified entries are not assumed to be matches.";
+ render();
+});
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("government").addEventListener("change",render);
+
+render();
 </script>
 </body>
 </html>
