@@ -5,7 +5,7 @@ import scholarshipData from "../data/scholarships.json";
 import type { StudentProfile, Scholarship } from "./types";
 import { findEligibleScholarships } from "./engine";
 
-const scholarships = scholarshipData as Scholarship[];
+const scholarships = scholarshipData as unknown as Scholarship[];
 
 const districts = [
   "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore",
