@@ -580,16 +580,28 @@ function ResultGroup({
           <h4>{item.scholarship.name}</h4>
           <p>{item.scholarship.description}</p>
 
-          {item.scholarship.benefits?.length > 0 && (
-            <div className="scheme-detail">
-              <strong>Benefits recorded</strong>
-              <ul>
-                {item.scholarship.benefits.map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+          
+{Array.isArray(item.scholarship.benefits)
+  ? item.scholarship.benefits
+  : item.scholarship.benefits
+    ? [item.scholarship.benefits]
+    : []
+}.length > 0 && (
+  <div className="scheme-detail">
+    <strong>Benefits recorded</strong>
+    <ul>
+      {(Array.isArray(item.scholarship.benefits)
+        ? item.scholarship.benefits
+        : item.scholarship.benefits
+          ? [item.scholarship.benefits]
+          : []
+      ).map((benefit) => (
+        <li key={benefit}>{benefit}</li>
+      ))}
+    </ul>
+  </div>
+)
+
 
           {item.reasons.length > 0 && (
             <div className="reason-box">
