@@ -175,3 +175,283 @@
     "verificationStatus": "Needs verification"
   }
 ]
+
+,
+  {
+    "id": "central-aicte-pragati-degree",
+    "name": "AICTE Pragati Scholarship for Technical Degree",
+    "provider": "All India Council for Technical Education",
+    "category": "Central Government",
+    "description": "Financial assistance for eligible girl students admitted to AICTE-approved technical degree programmes.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "genders": ["Girl/Woman"],
+      "domiciles": ["India"],
+      "educationLevels": ["Undergraduate"],
+      "maxIncome": 800000,
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Up to ₹50,000 per year, subject to the current AICTE guidelines.",
+    "documents": ["Income certificate", "Class XII marksheet", "Admission proof", "Aadhaar", "Bank details"],
+    "officialUrl": "https://www.aicte-india.org/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-aicte-saksham-degree",
+    "name": "AICTE Saksham Scholarship for Technical Degree",
+    "provider": "All India Council for Technical Education",
+    "category": "Central Government",
+    "description": "Scholarship for eligible students with benchmark disabilities pursuing AICTE-approved technical degree courses.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Undergraduate"],
+      "minDisabilityPercentage": 40,
+      "maxIncome": 800000,
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Up to ₹50,000 per year, subject to current scheme guidelines.",
+    "documents": ["Disability certificate", "Income certificate", "Admission proof", "Previous marksheet", "Bank details"],
+    "officialUrl": "https://www.aicte-india.org/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-aicte-swanath-degree",
+    "name": "AICTE Swanath Scholarship for Technical Degree",
+    "provider": "All India Council for Technical Education",
+    "category": "Central Government",
+    "description": "Financial support for eligible orphan students, students whose parents died due to COVID-19, and qualifying wards of armed forces or CAPF personnel.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Undergraduate"],
+      "maxIncome": 800000,
+      "specialCircumstances": ["Orphan", "Parent died due to COVID-19", "Ward of armed forces personnel martyred in action", "Ward of CAPF personnel martyred in action"],
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Up to ₹50,000 per year, subject to scheme guidelines.",
+    "documents": ["Income certificate", "Admission proof", "Relevant special-circumstance certificate", "Aadhaar", "Bank details"],
+    "officialUrl": "https://www.aicte-india.org/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-ishan-uday",
+    "name": "Ishan Uday Special Scholarship Scheme",
+    "provider": "University Grants Commission",
+    "category": "Central Government",
+    "description": "Scholarship for eligible students from the North Eastern Region pursuing higher education.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["Arunachal Pradesh", "Assam", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Sikkim", "Tripura"],
+      "educationLevels": ["Undergraduate"],
+      "maxIncome": 450000,
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Monthly scholarship assistance according to the current UGC guidelines.",
+    "documents": ["Domicile certificate", "Income certificate", "Class XII marksheet", "Admission proof", "Bank details"],
+    "officialUrl": "https://www.ugc.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-yasasvi-college",
+    "name": "PM YASASVI Top Class Education in College",
+    "provider": "Ministry of Social Justice and Empowerment",
+    "category": "Central Government",
+    "description": "Financial assistance for eligible OBC, EBC and DNT students admitted to notified top-class higher educational institutions.",
+    "educationLevels": ["Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "communities": ["OBC", "EBC", "DNT"],
+      "educationLevels": ["Undergraduate", "Postgraduate"],
+      "maxIncome": 250000,
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Eligible tuition, academic and other assistance within scheme limits.",
+    "documents": ["Community certificate", "Income certificate", "Admission proof", "Previous marksheets", "Bank details"],
+    "officialUrl": "https://socialjustice.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-top-class-sc",
+    "name": "Top Class Education Scheme for SC Students",
+    "provider": "Ministry of Social Justice and Empowerment",
+    "category": "Central Government",
+    "description": "Financial support for eligible SC students admitted to notified institutions for higher education.",
+    "educationLevels": ["Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "communities": ["SC"],
+      "educationLevels": ["Undergraduate", "Postgraduate"],
+      "maxIncome": 800000,
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Tuition and academic support according to the notified institution and scheme rules.",
+    "documents": ["SC certificate", "Income certificate", "Admission proof", "Previous marksheets", "Bank details"],
+    "officialUrl": "https://socialjustice.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-isi-stipend",
+    "name": "Indian Statistical Institute Student Stipend Scheme",
+    "provider": "Indian Statistical Institute",
+    "category": "Central Government",
+    "description": "Monthly stipend assistance for eligible students admitted to designated Indian Statistical Institute programmes.",
+    "educationLevels": ["Undergraduate", "Postgraduate", "Research"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Undergraduate", "Postgraduate", "Research"]
+    },
+    "benefits": "Programme-dependent monthly stipend. The 2026–27 prospectus lists ₹5,000 per month for B.Stat/B.Math and higher rates for certain postgraduate programmes.",
+    "documents": ["ISI admission proof", "Identity proof", "Bank details", "Academic records"],
+    "officialUrl": "https://www.isical.ac.in/",
+    "applicationUrl": "https://www.isical.ac.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-nref",
+    "name": "National Renewable Energy Fellowship",
+    "provider": "Ministry of New and Renewable Energy",
+    "category": "Central Government",
+    "description": "Fellowship listing associated with renewable-energy education and research. Current continuation and eligibility rules require confirmation.",
+    "educationLevels": ["Postgraduate", "Research", "PhD"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Postgraduate", "Research", "PhD"]
+    },
+    "benefits": "As specified in the applicable official fellowship notification.",
+    "documents": ["Academic records", "Admission or research registration proof", "Identity proof", "Other documents specified in the notification"],
+    "officialUrl": "https://mnre.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-bc-central-institutions",
+    "name": "Tamil Nadu BC/MBC/DNC Scholarship for Students in Central Educational Institutions",
+    "provider": "Government of Tamil Nadu, BC, MBC and Minorities Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Financial assistance for eligible Tamil Nadu native BC, MBC and DNC students studying in specified central educational institutions.",
+    "educationLevels": ["Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["BC", "MBC", "DNC"],
+      "educationLevels": ["Undergraduate", "Postgraduate"],
+      "institutionTypes": ["Central Government Institution"],
+      "maxIncome": 250000,
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Eligible assistance up to ₹2 lakh per year, subject to course and scheme limits.",
+    "documents": ["Community certificate", "Income certificate", "Tamil Nadu nativity proof", "Institution admission certificate", "Fee receipt", "Bank details"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://www.bcmbcmw.tn.gov.in/",
+    "status": "Closed",
+    "deadline": "2026-11-30",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-bc-post",
+    "name": "Tamil Nadu BC Post-Matric Scholarship",
+    "provider": "Government of Tamil Nadu, BC, MBC and Minorities Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Scholarship assistance for eligible Backward Class students pursuing post-matric education.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["BC"],
+      "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Eligible tuition and maintenance assistance according to course and applicable government rules.",
+    "documents": ["Community certificate", "Income certificate", "Previous marksheets", "Admission proof", "Bank details"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://bcmbcscholarship.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-mbc-dnc-post",
+    "name": "Tamil Nadu MBC/DNC Post-Matric Scholarship",
+    "provider": "Government of Tamil Nadu, BC, MBC and Minorities Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Scholarship assistance for eligible Most Backward Class and Denotified Communities students pursuing post-matric education.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["MBC", "DNC"],
+      "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Eligible tuition and maintenance assistance according to course and applicable government rules.",
+    "documents": ["Community certificate", "Income certificate", "Previous marksheets", "Admission proof", "Bank details"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://bcmbcscholarship.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-rural-girls",
+    "name": "Rural Girls Incentive Scheme",
+    "provider": "Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Incentive assistance for eligible rural girl students continuing school education.",
+    "educationLevels": ["Primary", "Middle School"],
+    "criteria": {
+      "genders": ["Girl/Woman"],
+      "domiciles": ["Tamil Nadu"],
+      "educationLevels": ["Primary", "Middle School"],
+      "maxIncome": 100000
+    },
+    "benefits": ["₹500 for eligible students in Classes III to V", "₹1,000 for eligible students in Class VI"],
+    "documents": ["School enrolment proof", "Rural residence proof", "Income certificate", "Bank details"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://www.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-sc-st-special",
+    "name": "Tamil Nadu State Special Scholarship for SC/ST Students",
+    "provider": "Government of Tamil Nadu, Adi Dravidar and Tribal Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "State assistance for eligible SC and ST students pursuing higher education under notified state rules.",
+    "educationLevels": ["Undergraduate", "Postgraduate", "Diploma", "ITI"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["SC", "ST"],
+      "educationLevels": ["Undergraduate", "Postgraduate", "Diploma", "ITI"],
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Assistance according to the current Tamil Nadu government order and course eligibility.",
+    "documents": ["Community certificate", "Income certificate", "Admission proof", "Previous marksheets", "Bank details"],
+    "officialUrl": "https://www.tntribalwelfare.tn.gov.in/",
+    "applicationUrl": "https://www.tnesevai.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  }
+
