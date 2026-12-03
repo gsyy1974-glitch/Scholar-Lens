@@ -486,7 +486,7 @@ function App() {
               <span>Preliminary matches</span>
             </div>
             <div className="summary-card">
-              <strong={false as unknown as string}>{otherUnverified.length}</strong>
+              <strong>{otherUnverified.length}</strong>
               <span>Need more checking</span>
             </div>
           </div>
