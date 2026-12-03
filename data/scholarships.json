@@ -455,3 +455,468 @@
     "verificationStatus": "Needs verification"
   }
 
+  {
+    "id": "tn-cm-merit-sc-st",
+    "name": "Chief Minister Merit Award for SC/ST/SCC Students",
+    "provider": "Tamil Nadu Adi Dravidar and Tribal Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Merit-based financial assistance for eligible Scheduled Caste, Scheduled Tribe and Scheduled Caste Arunthathiyar students pursuing higher education.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["SC", "ST"],
+      "educationLevels": ["Undergraduate"]
+    },
+    "benefits": "₹3,000 per year for up to five years, subject to current scheme rules.",
+    "documents": ["Community certificate", "Class XII marksheet", "College admission proof", "Bank details"],
+    "officialUrl": "https://www.tntribalwelfare.tn.gov.in/",
+    "applicationUrl": "https://www.tnesevai.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-annal-gandhi",
+    "name": "Annal Gandhi Memorial Award",
+    "provider": "Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Merit award for eligible students from notified communities who secure top marks and continue higher studies.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["SC", "ST"],
+      "educationLevels": ["Undergraduate"]
+    },
+    "benefits": "Award amount and selection conditions as specified in the applicable government order.",
+    "documents": ["Community certificate", "Class XII marksheet", "Admission proof", "Identity proof"],
+    "officialUrl": "https://www.tn.gov.in/scheme_list.php?dep_id=NA%3D%3D",
+    "applicationUrl": "https://www.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-thanthai-periyar",
+    "name": "Thanthai Periyar Memorial Award",
+    "provider": "Government of Tamil Nadu, Backward Classes Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Merit award for eligible BC/MBC/DNC students who secure prescribed academic ranks in public examinations and continue higher education.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["BC", "MBC", "DNC"],
+      "educationLevels": ["Undergraduate"]
+    },
+    "benefits": "Award assistance according to the current government order.",
+    "documents": ["Community certificate", "Public examination marksheet", "College admission proof", "Bank details"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://www.bcmbcmw.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-perarignar-anna",
+    "name": "Perarignar Anna Memorial Award",
+    "provider": "Government of Tamil Nadu, Backward Classes Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Merit award for eligible BC/MBC/DNC students achieving prescribed results in Class XII and continuing higher education.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["BC", "MBC", "DNC"],
+      "educationLevels": ["Undergraduate"]
+    },
+    "benefits": "Award amount according to the current scheme guidelines.",
+    "documents": ["Community certificate", "Class XII marksheet", "College admission proof", "Bank details"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://www.bcmbcmw.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-evr-nagammai",
+    "name": "EVR Nagammai Free Education Scheme",
+    "provider": "Government of Tamil Nadu, Directorate of Collegiate Education",
+    "category": "Tamil Nadu Government",
+    "description": "Fee assistance for eligible girl students pursuing postgraduate education in government-aided colleges.",
+    "educationLevels": ["Postgraduate"],
+    "criteria": {
+      "genders": ["Girl/Woman"],
+      "domiciles": ["Tamil Nadu"],
+      "educationLevels": ["Postgraduate"],
+      "institutionTypes": ["Government Aided"]
+    },
+    "benefits": "Eligible tuition fee assistance under the applicable government rules.",
+    "documents": ["Nativity proof", "College admission proof", "Previous marksheets", "Income and community documents if required"],
+    "officialUrl": "https://tndce.tn.gov.in/Home/scholarship",
+    "applicationUrl": "https://tndce.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-disabled-school",
+    "name": "Tamil Nadu Scholarship for Students with Disabilities – School Level",
+    "provider": "Tamil Nadu Commissionerate for Welfare of the Differently Abled",
+    "category": "Tamil Nadu Government",
+    "description": "Financial assistance for eligible students with disabilities studying in school.",
+    "educationLevels": ["Primary", "Middle School", "Secondary", "Higher Secondary"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "educationLevels": ["Primary", "Middle School", "Secondary", "Higher Secondary"],
+      "minDisabilityPercentage": 40
+    },
+    "benefits": ["₹1,000 per year for eligible Classes I–V students", "₹3,000 per year for eligible Classes VI–VIII students", "Higher-class rates subject to separate applicable rules"],
+    "documents": ["Disability certificate", "School enrolment proof", "Previous marksheet", "Bank details"],
+    "officialUrl": "https://scd.tn.gov.in/specialedu.php",
+    "applicationUrl": "https://www.tnesevai.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-disabled-higher",
+    "name": "Tamil Nadu Scholarship for Students with Disabilities – Higher Education",
+    "provider": "Tamil Nadu Commissionerate for Welfare of the Differently Abled",
+    "category": "Tamil Nadu Government",
+    "description": "Scholarship assistance for eligible students with disabilities pursuing higher secondary, diploma, undergraduate or postgraduate education.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+      "minDisabilityPercentage": 40
+    },
+    "benefits": ["₹4,000 per year for Classes IX–XII", "₹6,000 per year for degree students", "₹7,000 per year for postgraduate and professional students, subject to current rules"],
+    "documents": ["Disability certificate", "Income certificate if required", "Admission proof", "Previous marksheets", "Bank details"],
+    "officialUrl": "https://scd.tn.gov.in/specialedu.php",
+    "applicationUrl": "https://www.tnesevai.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-disabled-readers",
+    "name": "Readers Allowance for Students with Visual Disabilities",
+    "provider": "Tamil Nadu Commissionerate for Welfare of the Differently Abled",
+    "category": "Tamil Nadu Government",
+    "description": "Assistance for eligible students with visual disabilities to meet reader-related educational expenses.",
+    "educationLevels": ["Secondary", "Higher Secondary", "Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "educationLevels": ["Secondary", "Higher Secondary", "Undergraduate", "Postgraduate"],
+      "minDisabilityPercentage": 40
+    },
+    "benefits": "Reader allowance according to the applicable education level and current government rates.",
+    "documents": ["Disability certificate", "School or college enrolment proof", "Bank details"],
+    "officialUrl": "https://scd.tn.gov.in/specialedu.php",
+    "applicationUrl": "https://www.tnesevai.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-first-graduate",
+    "name": "First Generation Graduate Tuition Fee Concession",
+    "provider": "Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Tuition fee concession for eligible first-generation graduates pursuing specified professional higher education courses.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "educationLevels": ["Undergraduate"]
+    },
+    "benefits": "Eligible tuition fee concession under the applicable admission and government rules.",
+    "documents": ["First-generation graduate certificate", "Nativity proof", "Admission proof", "Parent educational records"],
+    "officialUrl": "https://www.tn.gov.in/",
+    "applicationUrl": "https://www.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-free-education-bc",
+    "name": "Free Education Scheme for BC/MBC/DNC Students",
+    "provider": "Government of Tamil Nadu, BC, MBC and Minorities Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Fee support for eligible BC/MBC/DNC students pursuing notified degree, diploma and professional courses.",
+    "educationLevels": ["Diploma", "Undergraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["BC", "MBC", "DNC"],
+      "educationLevels": ["Diploma", "Undergraduate"]
+    },
+    "benefits": "Eligible tuition fee support according to course, institution and government rules.",
+    "documents": ["Community certificate", "Nativity proof", "Admission proof", "Previous marksheets", "Income certificate if required"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://www.bcmbcmw.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-ugc-jrf",
+    "name": "UGC Junior Research Fellowship in Science, Humanities and Social Sciences",
+    "provider": "University Grants Commission",
+    "category": "Central Government",
+    "description": "Research fellowship for candidates qualifying through the applicable UGC-NET or CSIR-UGC NET fellowship route.",
+    "educationLevels": ["Research", "PhD"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Research", "PhD"]
+    },
+    "benefits": "Monthly fellowship and contingency support according to the current UGC fellowship rules.",
+    "documents": ["NET or CSIR-UGC NET qualification", "Research admission or registration proof", "Academic certificates", "Identity proof"],
+    "officialUrl": "https://www.ugc.gov.in/Home/student_Corner",
+    "applicationUrl": "https://ugcnet.nta.ac.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-savitri-single-girl",
+    "name": "Savitribai Jyotirao Phule Fellowship for Single Girl Child",
+    "provider": "University Grants Commission",
+    "category": "Central Government",
+    "description": "Fellowship for eligible single girl children pursuing doctoral research in recognised institutions.",
+    "educationLevels": ["PhD", "Research"],
+    "criteria": {
+      "genders": ["Girl/Woman"],
+      "domiciles": ["India"],
+      "educationLevels": ["PhD", "Research"]
+    },
+    "benefits": "Monthly fellowship and contingency support as prescribed in current UGC guidelines.",
+    "documents": ["Single girl child affidavit or certificate", "PhD admission proof", "Academic records", "Identity proof"],
+    "officialUrl": "https://www.ugc.gov.in/Home/student_Corner",
+    "applicationUrl": "https://www.ugc.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  }
+
+  {
+    "id": "central-yasasvi-school",
+    "name": "PM YASASVI Top Class Education in Schools",
+    "provider": "Ministry of Social Justice and Empowerment",
+    "category": "Central Government",
+    "description": "Financial assistance for eligible OBC, EBC and DNT students studying in notified top-class schools.",
+    "educationLevels": ["Secondary", "Higher Secondary"],
+    "criteria": {
+      "domiciles": ["India"],
+      "communities": ["OBC", "EBC", "DNT"],
+      "educationLevels": ["Secondary", "Higher Secondary"],
+      "maxIncome": 250000
+    },
+    "benefits": ["Up to ₹75,000 per year for Classes IX–X", "Up to ₹1,25,000 per year for Classes XI–XII, subject to scheme rules"],
+    "documents": ["Community certificate", "Income certificate", "School admission proof", "Previous marksheet", "Bank details"],
+    "officialUrl": "https://socialjustice.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-pm-scholarship-capf",
+    "name": "Prime Minister's Scholarship Scheme for Wards of CAPFs and Assam Rifles Personnel",
+    "provider": "Ministry of Home Affairs",
+    "category": "Central Government",
+    "description": "Scholarship for eligible dependent wards and widows of CAPF and Assam Rifles personnel pursuing approved professional courses.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Undergraduate"],
+      "specialCircumstances": ["Ward of CAPF personnel", "Ward of Assam Rifles personnel"],
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Monthly scholarship assistance at the rates specified in the current scheme guidelines.",
+    "documents": ["Service certificate", "Relationship or dependency proof", "Course admission proof", "Academic records", "Bank details"],
+    "officialUrl": "https://www.mha.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-pm-scholarship-railways",
+    "name": "Prime Minister's Scholarship Scheme for Ministry of Railways",
+    "provider": "Ministry of Railways",
+    "category": "Central Government",
+    "description": "Scholarship for eligible wards and widows of railway personnel under the applicable railway welfare rules.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Undergraduate"],
+      "specialCircumstances": ["Ward of eligible railway personnel"],
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Scholarship assistance according to the current Ministry of Railways notification.",
+    "documents": ["Railway employee service certificate", "Dependency proof", "Admission proof", "Academic records", "Bank details"],
+    "officialUrl": "https://indianrailways.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-pm-scholarship-police",
+    "name": "Prime Minister's Scholarship Scheme for Wards of State and UT Police Personnel Martyred in Terror or Naxal Attacks",
+    "provider": "Ministry of Home Affairs",
+    "category": "Central Government",
+    "description": "Scholarship for eligible wards of police personnel who died in qualifying terror or Naxal attacks.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Undergraduate"],
+      "specialCircumstances": ["Ward of police personnel martyred in terror or Naxal attack"]
+    },
+    "benefits": "Scholarship amount and course eligibility according to the current official guidelines.",
+    "documents": ["Death or martyrdom certificate", "Police department certificate", "Relationship proof", "Admission proof", "Bank details"],
+    "officialUrl": "https://www.mha.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-nec-merit",
+    "name": "NEC Merit Scholarship",
+    "provider": "North Eastern Council",
+    "category": "Central Government",
+    "description": "Merit scholarship for eligible students belonging to North Eastern states pursuing higher education.",
+    "educationLevels": ["Diploma", "Undergraduate", "Postgraduate", "Research"],
+    "criteria": {
+      "domiciles": ["Arunachal Pradesh", "Assam", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Sikkim", "Tripura"],
+      "educationLevels": ["Diploma", "Undergraduate", "Postgraduate", "Research"]
+    },
+    "benefits": "Course-level scholarship assistance according to current NEC guidelines.",
+    "documents": ["Domicile certificate", "Previous marksheets", "Admission proof", "Bank details"],
+    "officialUrl": "https://necouncil.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-icar-nts-ug",
+    "name": "ICAR National Talent Scholarship – Undergraduate",
+    "provider": "Indian Council of Agricultural Research",
+    "category": "Central Government",
+    "description": "Scholarship support for eligible undergraduate students admitted to qualifying agricultural universities and programmes.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Undergraduate"],
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Scholarship assistance according to current ICAR rules and admission conditions.",
+    "documents": ["ICAR admission proof", "Academic records", "Identity proof", "Bank details"],
+    "officialUrl": "https://icar.org.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-icar-pg",
+    "name": "ICAR Postgraduate Scholarship",
+    "provider": "Indian Council of Agricultural Research",
+    "category": "Central Government",
+    "description": "Financial assistance for eligible postgraduate students enrolled in qualifying agricultural and allied science programmes.",
+    "educationLevels": ["Postgraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "educationLevels": ["Postgraduate"],
+      "applicationTypes": ["Fresh", "Renewal"]
+    },
+    "benefits": "Scholarship or fellowship support according to current ICAR guidelines.",
+    "documents": ["Postgraduate admission proof", "Academic records", "Identity proof", "Bank details"],
+    "officialUrl": "https://icar.org.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-icar-sc-st",
+    "name": "ICAR Post-Matric Scholarship for SC/ST Students",
+    "provider": "Indian Council of Agricultural Research",
+    "category": "Central Government",
+    "description": "Scholarship support for eligible SC/ST students pursuing agricultural bachelor's degree programmes.",
+    "educationLevels": ["Undergraduate"],
+    "criteria": {
+      "domiciles": ["India"],
+      "communities": ["SC", "ST"],
+      "educationLevels": ["Undergraduate"]
+    },
+    "benefits": "Assistance according to the applicable ICAR scholarship guidelines.",
+    "documents": ["Community certificate", "Admission proof", "Academic records", "Bank details"],
+    "officialUrl": "https://icar.org.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-minority-overseas",
+    "name": "Tamil Nadu Minority Overseas Scholarship",
+    "provider": "Government of Tamil Nadu, Backward Classes, Most Backward Classes and Minorities Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Financial assistance for eligible minority students from Tamil Nadu pursuing approved higher education abroad.",
+    "educationLevels": ["Postgraduate", "PhD", "Research"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "religions": ["Muslim"],
+      "educationLevels": ["Postgraduate", "PhD", "Research"]
+    },
+    "benefits": "Overseas education assistance according to the current annual notification and approved course conditions.",
+    "documents": ["Minority certificate or required declaration", "Income certificate", "Foreign university admission letter", "Academic records", "Passport", "Bank details"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes_minorities.htm",
+    "applicationUrl": "https://www.bcmbcmw.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-phd-incentive-sc-st",
+    "name": "Tamil Nadu PhD Scholar Incentive for SC/ST Students",
+    "provider": "Government of Tamil Nadu, Adi Dravidar and Tribal Welfare Department",
+    "category": "Tamil Nadu Government",
+    "description": "Financial incentive for eligible full-time SC/ST research scholars pursuing doctoral studies.",
+    "educationLevels": ["PhD", "Research"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["SC", "ST"],
+      "educationLevels": ["PhD", "Research"],
+      "maxIncome": 200000
+    },
+    "benefits": "Reported assistance of ₹50,000 per year; current statewide eligibility and government order must be confirmed.",
+    "documents": ["Community certificate", "Income certificate", "Full-time PhD registration proof", "Research supervisor certificate", "Bank details"],
+    "officialUrl": "https://www.tntribalwelfare.tn.gov.in/",
+    "applicationUrl": "https://www.tnesevai.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-urdu-prize",
+    "name": "Tamil Nadu Urdu Student State-Level Prizes",
+    "provider": "Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Merit prizes for eligible students securing high marks in Class X or XII examinations with Urdu as a qualifying language.",
+    "educationLevels": ["Secondary", "Higher Secondary"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "educationLevels": ["Secondary", "Higher Secondary"],
+      "religions": ["Muslim"]
+    },
+    "benefits": "State-level prize assistance according to current government rules and selection criteria.",
+    "documents": ["Class X or XII marksheet", "Language subject proof", "School certificate", "Identity proof"],
+    "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes_minorities.htm",
+    "applicationUrl": "https://www.bcmbcmw.tn.gov.in/",
+    "status": "Unverified",
+    "lastVerified": "2026-12-04",
+    "verificationStatus": "Needs verification"
+  }
+
+
