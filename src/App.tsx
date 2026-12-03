@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import "./index.css";
+
 
 import scholarshipData from "../data/scholarships.json";
 import type { StudentProfile, Scholarship } from "./types";
