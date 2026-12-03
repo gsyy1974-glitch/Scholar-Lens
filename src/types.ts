@@ -97,7 +97,7 @@ export interface Scholarship {
   description: string;
   educationLevels: EducationLevel[];
   criteria: ScholarshipCriteria;
-  benefits: string[];
+  benefits: string | string[];
   documents: string[];
   officialUrl: string;
   applicationUrl: string;
