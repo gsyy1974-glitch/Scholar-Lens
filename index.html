@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholar Lens | Find Your Support</title>
+<style>
+:root{--teal:#075b57;--dark:#123b39;--cream:#f5f7f4;--gold:#e8b65a;--muted:#667775}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:#203331}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0000000d}
+.logo{font-size:23px;font-weight:bold;color:var(--teal)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--dark);font-weight:bold;cursor:pointer}
+nav button:hover{color:#b17b20}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+section.page{display:none}
+section.active{display:block}
+.hero{background:var(--dark);color:white;border-radius:18px;padding:55px 35px;margin-bottom:25px}
+.hero h1{font-size:38px;max-width:650px;line-height:1.15}
+.hero p{line-height:1.7;max-width:650px;color:#e0ece9}
+.btn{background:var(--teal);color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-weight:bold}
+.btn.gold{background:var(--gold);color:#263b36}
+.btn.light{background:#e6efec;color:var(--dark)}
+.btn:hover{opacity:.88}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:white;padding:22px;border-radius:13px;border:1px solid #e0e8e4;margin-bottom:15px}
+.card h3{color:var(--teal);margin-top:5px}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+h2{color:var(--dark)}
+label{display:block;font-weight:bold;margin:16px 0 7px}
+input,select{width:100%;padding:12px;border:1px solid #ccd8d3;border-radius:7px;background:white;font-size:15px}
+.field{margin-bottom:10px}
+.result{border-left:5px solid var(--teal)}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e6f2ed;color:var(--teal);font-size:12px;margin:4px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+a{color:var(--teal)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ Scholar Lens</div>
+ <nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('finder')">Find Scholarships</button>
+  <button onclick="showPage('browse')">Browse Schemes</button>
+  <button onclick="showPage('compare')">Compare</button>
+  <button onclick="showPage('help')">FAQ</button>
+ </nav>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <span class="tag">STUDENT SUPPORT DIRECTORY</span>
+  <h1>Find the financial support you may be eligible for.</h1>
+  <p>Explore government scholarships and education assistance across India and Tamil Nadu. Understand the conditions, prepare documents and find official application sources.</p>
+  <button class="btn gold" onclick="showPage('finder')">Check my eligibility →</button>
+ </div>
+ <h2>How Scholar Lens works</h2>
+ <div class="grid">
+  <div class="card"><h3>01. Share your details</h3><p class="small">Answer a few questions about your education and circumstances.</p></div>
+  <div class="card"><h3>02. Explore possible matches</h3><p class="small">See schemes and the conditions you may meet or need to confirm.</p></div>
+  <div class="card"><h3>03. Take the next step</h3><p class="small">Review documents and visit the official government source.</p></div>
+ </div>
+ <div class="card"><h3>What can you explore?</h3><p>Central Government scholarships, Tamil Nadu scholarships, fee concessions, reimbursements and other education assistance.</p><button class="btn" onclick="showPage('browse')">Explore schemes</button></div>
+</section>
+
+<section id="finder" class="page">
+ <h2>Eligibility Finder</h2>
+ <p class="small">Enter your details to explore possible schemes. This is a preliminary guide, not an official eligibility decision.</p>
+ <div class="card">
+  <form id="eligibilityForm">
+   <div class="field"><label>Education level</label><select id="level"><option value="">Select</option><option>School</option><option>Diploma</option><option>ITI</option><option>Undergraduate</option><option>Postgraduate</option><option>PhD</option></select></div>
+   <div class="field"><label>State of domicile</label><select id="state"><option value="">Select</option><option>Tamil Nadu</option><option>Other Indian state</option><option>Not sure</option></select></div>
+   <div class="field"><label>Community</label><select id="community"><option value="">Select</option><option>SC</option><option>Christian Adi Dravidar</option><option>ST</option><option>BC</option><option>MBC</option><option>DNC</option><option>General</option><option>Other / Not sure</option></select></div>
+   <div class="field"><label>Annual family income (₹)</label><select id="income"><option value="">Select</option><option value="100000">Below ₹1 lakh</option><option value="200000">₹1 lakh–₹2.5 lakh</option><option value="300000">₹2.5 lakh–₹4.5 lakh</option><option value="500000">Above ₹4.5 lakh</option><option value="-1">Not sure</option></select></div>
+   <div class="field"><label>Institution type</label><select id="institution"><option value="">Select</option><option>Government</option><option>Government-aided</option><option>Private</option><option>Not sure</option></select></div>
+   <div class="field"><label>Are you staying in a hostel?</label><select id="hostel"><option value="">Select</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+   <div class="field"><label>Class XII percentile (if applicable)</label><input id="percentile" type="number" min="0" max="100" placeholder="Enter percentile or leave blank"></div>
+   <button class="btn" type="submit">Check possible schemes</button>
+  </form>
+ </div>
+ <div id="results"></div>
+</section>
+
+<section id="browse" class="page">
+ <h2>Browse Government Schemes</h2>
+ <p class="small">Search the initial scheme directory. Always check the latest official guidelines.</p>
+ <input id="search" placeholder="Search by scheme name or category..." oninput="renderSchemes()">
+ <div id="schemeList" style="margin-top:20px"></div>
+</section>
+
+<section id="compare" class="page">
+ <h2>Compare Schemes</h2>
+ <p class="small">Choose schemes to compare their basic details.</p>
+ <div id="compareChoices"></div>
+ <div id="comparison"></div>
+</section>
+
+<section id="checklist" class="page">
+ <h2>Document Checklist</h2>
+ <p class="small">General preparation checklist. Actual requirements vary by scheme.</p>
+ <div class="card" id="documents"></div>
+ <button class="btn" onclick="window.print()">Print checklist</button>
+</section>
+
+<section id="help" class="page">
+ <h2>Frequently Asked Questions</h2>
+ <div class="card"><h3>Does Scholar Lens guarantee a scholarship?</h3><p class="small">No. It provides preliminary guidance. The government department or institution makes the final decision.</p></div>
+ <div class="card"><h3>Are all listed schemes currently open?</h3><p class="small">Not necessarily. Check the official portal for current application dates and academic-year guidelines.</p></div>
+ <div class="card"><h3>What does “Needs confirmation” mean?</h3><p class="small">Some eligibility information is missing or requires confirmation from the official department or institution.</p></div>
+ <div class="card"><h3>Is Scholar Lens a government website?</h3><p class="small">No. It is an independent student project providing information and links to official sources.</p></div>
+ <div class="card"><h3>What is the difference between a scholarship and fee assistance?</h3><p class="small">A scholarship may provide financial support to a student. Fee assistance may instead reduce or reimburse eligible education expenses.</p></div>
+</section>
+</main>
+
+<footer>Scholar Lens | Independent student project | Always verify details with official government sources.</footer>
+
+<script>
+const schemes=[
+{id:"csss",name:"Central Sector Scheme of Scholarship (CSSS)",scope:"Central Government",type:"Scholarship",category:"Merit",benefit:"₹12,000 per year for the first three UG years; other rates apply to eligible later years.",source:"https://scholarships.gov.in/All-Scholarships",detail:"Generally requires above the 80th percentile in the relevant Class XII board stream, a regular recognised course and family income up to ₹4.5 lakh. Other conditions and restrictions apply.",income:450000,community:"All",levels:["Undergraduate","Postgraduate"]},
+{id:"ad",name:"Tamil Nadu SC / Christian Adi Dravidar Special Post-Matric Scholarship",scope:"Tamil Nadu",type:"Scholarship",category:"Post-Matric",benefit:"Benefit equivalent to the applicable Union post-matric scheme.",source:"https://www.tntribalwelfare.tn.gov.in/Pages/StatePostMatric.php",detail:"For eligible Adi Dravidar and Christian Adi Dravidar students beyond Class X who cannot avail the Union post-matric scheme. Income limit ₹2.5 lakh.",income:250000,community:"SC",levels:["Diploma","Undergraduate","Postgraduate","PhD"]},
+{id:"st",name:"Tamil Nadu ST Post-Matric Scholarship",scope:"Tamil Nadu",type:"Scholarship",category:"Post-Matric",benefit:"Maintenance allowance varies by course group and hostel status.",source:"https://tntribalwelfare.tn.gov.in/Pages/PostMatric.php",detail:"For ST students in recognised courses beyond Class X. Income limit ₹2.5 lakh. Course-group classification must be confirmed.",income:250000,community:"ST",levels:["Diploma","Undergraduate","Postgraduate","PhD"]},
+{id:"sth",name:"Tamil Nadu ST Higher Education Special Scholarship",scope:"Tamil Nadu",type:"Scholarship",category:"Higher Education",benefit:"₹7,500 per year for degree/polytechnic; ₹8,000 for eligible PG/professional courses.",source:"https://tntribalwelfare.tn.gov.in/Pages/HigherEducation.php",detail:"ST students in eligible recognised government/aided institutions who stay in paid institutional hostels other than government hostels. Income limit ₹2.5 lakh.",income:250000,community:"ST",levels:["Diploma","Undergraduate","Postgraduate"]},
+{id:"bc",name:"Tamil Nadu BC/MBC/DNC Education Assistance",scope:"Tamil Nadu",type:"Education Assistance",category:"Fee support",benefit:"Benefits depend on the applicable course and scheme.",source:"https://bcmbcmw.tn.gov.in/welfschemes.htm",detail:"Separate conditions apply to UG Arts/Science, diploma, professional courses and post-matric assistance. Institution, income and first-graduate conditions vary.",income:null,community:"BC",levels:["Diploma","Undergraduate","Postgraduate"]},
+{id:"pudhumai",name:"Pudhumai Penn",scope:"Tamil Nadu",type:"Education Assistance",category:"Monthly support",benefit:"₹1,000 per month for eligible girl students.",source:"https://www.tils.tn.gov.in/schemes",detail:"Eligibility includes prescribed continuous study in Classes 6–12 in government or government-aided Tamil-medium schools. Verify current rules and UMIS application details.",income:null,community:"All",levels:["Undergraduate"]},
+{id:"tamil",name:"Tamil Pudhalvan",scope:"Tamil Nadu",type:"Education Assistance",category:"Monthly support",benefit:"₹1,000 per month for eligible boy students.",source:"https://www.tils.tn.gov.in/schemes",detail:"Eligibility includes prescribed continuous study in Classes 6–12 in government or government-aided Tamil-medium schools. Verify current rules and UMIS application details.",income:null,community:"All",levels:["Undergraduate"]}
+];
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='browse')renderSchemes();
+ if(id==='compare')renderCompare();
+ window.scrollTo(0,0);
+}
+function renderSchemes(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ document.getElementById('schemeList').innerHTML=schemes.filter(s=>(s.name+s.type+s.category+s.scope).toLowerCase().includes(q)).map(s=>`
+ <div class="card"><span class="tag">${s.scope}</span><span class="tag">${s.type}</span><h3>${s.name}</h3><p>${s.benefit}</p><p class="small">${s.detail}</p><a href="${s.source}" target="_blank" rel="noopener">Official source ↗</a><br><button class="btn light" onclick="openChecklist('${s.id}')">Document checklist</button></div>`).join('')||'<p>No schemes found.</p>';
+}
+document.getElementById('eligibilityForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const level=document.getElementById('level').value;
+ const state=document.getElementById('state').value;
+ const community=document.getElementById('community').value;
+ const income=Number(document.getElementById('income').value);
+ const institution=document.getElementById('institution').value;
+ const hostel=document.getElementById('hostel').value;
+ const percentile=Number(document.getElementById('percentile').value);
+ if(!level||!state||!community||!document.getElementById('income').value||!institution||!hostel){alert('Please answer all required questions. Select Not sure where needed.');return;}
+ let matches=schemes.map(s=>{
+  let reasons=[],failed=false,unknown=false;
+  if(s.scope==='Tamil Nadu'&&state!=='Tamil Nadu'){failed=true;reasons.push('Tamil Nadu domicile/native conditions may not be met.');}
+  if(s.community==='SC'&&community!=='SC'&&community!=='Christian Adi Dravidar'){failed=true;reasons.push('Community condition does not match.');}
+  if(s.community==='ST'&&community!=='ST'){failed=true;reasons.push('ST community condition does not match.');}
+  if(s.community==='BC'&&!['BC','MBC','DNC'].includes(community)){failed=true;reasons.push('BC/MBC/DNC community condition does not match.');}
+  if(s.levels&&!s.levels.includes(level)){failed=true;reasons.push('Education level may not match this scheme.');}
+  if(s.income!==null&&income>=0&&income>s.income){failed=true;reasons.push('Income is above the stated limit.');}
+  if(income<0){unknown=true;reasons.push('Income needs confirmation.');}
+  if(s.id==='csss'&&percentile>0&&percentile<=80){failed=true;reasons.push('Entered percentile is not above 80.');}
+  if(s.id==='csss'&&!percentile){unknown=true;reasons.push('Class XII percentile needs confirmation.');}
+  if(s.id==='sth'&&hostel!=='Yes'){unknown=true;reasons.push('Eligible paid institutional hostel status needs confirmation.');}
+  if(s.id==='bc'){unknown=true;reasons.push('Course, institution, quota and first-graduate conditions need checking.');}
+  if(['pudhumai','tamil'].includes(s.id)){unknown=true;reasons.push('Gender and continuous school-study history need checking.');}
+  if(!reasons.length)reasons.push('Some scheme-specific conditions still need official verification.');
+  return {...s,status:failed?'A listed condition is not met':unknown?'Needs confirmation':'Needs confirmation',reasons};
+ }).filter(s=>s.status!=='A listed condition is not met');
+ const out=document.getElementById('results');
+ out.innerHTML='<h2>Preliminary results</h2><p class="small">These are possible leads, not confirmed eligibility decisions.</p>'+ (matches.length?matches.map(s=>`<div class="card result"><span class="tag">${s.status}</span><h3>${s.name}</h3><p>${s.benefit}</p><p class="small">${s.reasons.join(' ')}</p><a href="${s.source}" target="_blank" rel="noopener">Check official rules ↗</a></div>`).join(''):'<div class="card">No possible matches found in this limited directory. This does not mean you are ineligible for other schemes.</div>');
+ out.scrollIntoView({behavior:'smooth'});
+});
+function openChecklist(id){
+ const s=schemes.find(x=>x.id===id);
+ document.getElementById('documents').innerHTML='<h3>'+s.name+'</h3><p class="small">General preparation list. Confirm the exact official requirements.</p>'+['Community certificate, if applicable','Income certificate, if applicable','Previous examination marksheets','Admission or bonafide certificate','Bank account details as required by official portal','Hostel certificate, if applicable','Other scheme-specific documents'].map(d=>`<label style="font-weight:normal"><input type="checkbox" style="width:auto;margin-right:8px"> ${d}</label>`).join('')+'<p><a href="'+s.source+'" target="_blank" rel="noopener">Verify documents with official source ↗</a></p>';
+ showPage('checklist');
+}
+function renderCompare(){
+ document.getElementById('compareChoices').innerHTML=schemes.map(s=>`<label style="font-weight:normal"><input type="checkbox" style="width:auto" value="${s.id}" onchange="updateComparison()"> ${s.name}</label>`).join('');
+ updateComparison();
+}
+function updateComparison(){
+ const selected=[...document.querySelectorAll('#compareChoices input:checked')].map(x=>schemes.find(s=>s.id===x.value));
+ document.getElementById('comparison').innerHTML=selected.length?selected.map(s=>`<div class="card"><h3>${s.name}</h3><p><b>Type:</b> ${s.type}</p><p><b>Scope:</b> ${s.scope}</p><p><b>Benefit:</b> ${s.benefit}</p><p class="small">${s.detail}</p><a href="${s.source}" target="_blank" rel="noopener">Official source</a></div>`).join(''):'<p class="small">Select schemes above to compare.</p>';
+}
+renderSchemes();
+</script>
+</body>
+</html>
