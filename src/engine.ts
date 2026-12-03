@@ -48,7 +48,7 @@ export function checkEligibility(
 
   checkList(criteria.genders, student.gender, "Gender");
   checkList(criteria.domiciles, student.domicile, "Domicile");
-  checkList(criteria.educationLevels, student.educationLevel, "Education level");
+  checkList(scholarship.educationLevels, student.educationLevel, "Education level");
   checkList(criteria.communities, student.community, "Community");
   checkList(criteria.institutionTypes, student.institutionType, "Institution type");
   checkList(criteria.institutionLocations, student.institutionLocation, "Institution location");
