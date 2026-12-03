@@ -11,7 +11,7 @@
     "benefits": "Scholarship assistance as specified in the official scheme guidelines.",
     "documents": ["Previous examination marksheet", "Income certificate", "Community certificate if applicable", "Bank account details", "Aadhaar or other prescribed identity document", "School verification"],
     "officialUrl": "https://dsel.education.gov.in/",
-    "applicationUrl": "https://scholarships.gov.in/",
+    https://scholarships.gov.in/Students
     "status": "Unverified",
     "verificationStatus": "Needs verification"
   },
@@ -26,7 +26,7 @@
     "benefits": "Financial assistance according to the current official scheme guidelines.",
     "documents": ["Class 12 marksheet", "Income certificate if required", "Bank account details", "Aadhaar details", "College admission proof"],
     "officialUrl": "https://www.education.gov.in/",
-    "applicationUrl": "https://scholarships.gov.in/",
+    https://scholarships.gov.in/Students
     "status": "Unverified",
     "verificationStatus": "Needs verification"
   },
@@ -43,7 +43,7 @@
     "benefits": "Assistance as prescribed in the applicable official guidelines.",
     "documents": ["Disability certificate or UDID", "Previous examination marksheet", "Income certificate", "Bank details", "School certificate"],
     "officialUrl": "https://depwd.gov.in/",
-    "applicationUrl": "https://scholarships.gov.in/",
+    https://scholarships.gov.in/Students
     "status": "Unverified",
     "verificationStatus": "Needs verification"
   },
@@ -60,7 +60,7 @@
     "benefits": "Assistance according to official course and scholarship rules.",
     "documents": ["Disability certificate or UDID", "Income certificate", "Previous marksheet", "Admission proof", "Bank details"],
     "officialUrl": "https://depwd.gov.in/",
-    "applicationUrl": "https://scholarships.gov.in/",
+    https://scholarships.gov.in/Students
     "status": "Unverified",
     "verificationStatus": "Needs verification"
   },
@@ -77,7 +77,7 @@
     "benefits": "Academic fee and maintenance assistance subject to scheme rules.",
     "documents": ["SC community certificate", "Income certificate", "Previous marksheet", "Admission proof", "Bank details"],
     "officialUrl": "https://socialjustice.gov.in/",
-    "applicationUrl": "https://scholarships.gov.in/",
+    https://scholarships.gov.in/Students
     "status": "Unverified",
     "verificationStatus": "Needs verification"
   },
@@ -94,7 +94,7 @@
     "benefits": "Assistance according to the official scheme guidelines.",
     "documents": ["ST community certificate", "Income certificate", "Previous marksheet", "Admission proof", "Bank details"],
     "officialUrl": "https://tribal.nic.in/",
-    "applicationUrl": "https://scholarships.gov.in/",
+    https://scholarships.gov.in/Students
     "status": "Unverified",
     "verificationStatus": "Needs verification"
   },
