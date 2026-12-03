@@ -1,271 +1,177 @@
-
-import {
+import type {
   StudentProfile,
   Scholarship,
-  EligibilityResult
-} from './types';
+  EligibilityResult,
+} from "./types";
 
-function calculateAge(dateOfBirth: string): number {
-  if (!dateOfBirth) return -1;
+function calculateAge(dateOfBirth: string): number | null {
+  if (!dateOfBirth) return null;
 
   const birth = new Date(dateOfBirth);
-
-  if (Number.isNaN(birth.getTime())) return -1;
+  if (Number.isNaN(birth.getTime())) return null;
 
   const today = new Date();
-
   let age = today.getFullYear() - birth.getFullYear();
 
-  const birthdayNotReached =
-    today.getMonth() < birth.getMonth() ||
-    (today.getMonth() === birth.getMonth() &&
-      today.getDate() < birth.getDate());
-
-  if (birthdayNotReached) age--;
+  const monthDifference = today.getMonth() - birth.getMonth();
+  if (
+    monthDifference < 0 ||
+    (monthDifference === 0 && today.getDate() < birth.getDate())
+  ) {
+    age--;
+  }
 
   return age;
 }
 
-function checkList(
-  value: string,
-  allowed?: string[]
-): boolean {
-  if (!allowed || allowed.length === 0) return true;
-  return allowed.includes(value);
-}
-
 export function checkEligibility(
+  scholarship: Scholarship,
   student: StudentProfile,
-  scholarship: Scholarship
 ): EligibilityResult {
   const criteria = scholarship.criteria;
-
   const reasons: string[] = [];
   const matchedConditions: string[] = [];
 
-  function check(
-    condition: boolean,
-    success: string,
-    failure: string
-  ) {
-    if (condition) {
-      matchedConditions.push(success);
+  const checkList = (
+    allowed: string[] | undefined,
+    actual: string,
+    label: string,
+  ) => {
+    if (!allowed?.length) return;
+
+    if (allowed.includes(actual)) {
+      matchedConditions.push(`${label}: ${actual}`);
     } else {
-      reasons.push(failure);
+      reasons.push(`${label} does not match this scheme's recorded criteria.`);
+    }
+  };
+
+  checkList(criteria.genders, student.gender, "Gender");
+  checkList(criteria.domiciles, student.domicile, "Domicile");
+  checkList(criteria.educationLevels, student.educationLevel, "Education level");
+  checkList(criteria.communities, student.community, "Community");
+  checkList(criteria.institutionTypes, student.institutionType, "Institution type");
+  checkList(criteria.institutionLocations, student.institutionLocation, "Institution location");
+  checkList(criteria.courses, student.course, "Course");
+  checkList(criteria.parentOccupations, student.parentOccupation, "Parent occupation");
+  checkList(criteria.religions, student.religion || "", "Religion");
+  checkList(criteria.hostelStatuses, student.hostelStatus, "Hostel status");
+  checkList(criteria.applicationTypes, student.applicationType, "Application type");
+
+  if (criteria.schoolHistoryAny?.length) {
+    const matched = criteria.schoolHistoryAny.some((item) =>
+      student.schoolHistory.includes(item),
+    );
+
+    if (matched) {
+      matchedConditions.push("School history matches");
+    } else {
+      reasons.push("Your school history does not match the recorded requirement.");
     }
   }
 
-  // Education level
-  check(
-    scholarship.educationLevels.includes(
-      student.educationLevel
-    ),
-    'Education level matches',
-    `Education level must be: ${scholarship.educationLevels.join(', ')}`
-  );
-
-  // Gender
-  if (criteria.genders?.length) {
-    check(
-      checkList(student.gender, criteria.genders),
-      'Gender condition matches',
-      'Gender does not meet this scheme’s specified condition'
+  if (criteria.specialCircumstances?.length) {
+    const matched = criteria.specialCircumstances.some((item) =>
+      student.specialCircumstances.includes(item),
     );
+
+    if (matched) {
+      matchedConditions.push("Special circumstances match");
+    } else {
+      reasons.push("The required special circumstance was not selected.");
+    }
   }
 
-  // Domicile
-  if (criteria.domiciles?.length) {
-    check(
-      checkList(student.domicile, criteria.domiciles),
-      'Domicile condition matches',
-      `Required domicile: ${criteria.domiciles.join(', ')}`
-    );
-  }
-
-  // Community
-  if (criteria.communities?.length) {
-    check(
-      checkList(student.community, criteria.communities),
-      'Community condition matches',
-      `Eligible communities: ${criteria.communities.join(', ')}`
-    );
-  }
-
-  // Institution
-  if (criteria.institutionTypes?.length) {
-    check(
-      checkList(student.institutionType, criteria.institutionTypes),
-      'Institution type matches',
-      `Required institution: ${criteria.institutionTypes.join(', ')}`
-    );
-  }
-
-  // Institution location
-  if (criteria.institutionLocations?.length) {
-    check(
-      checkList(
-        student.institutionLocation,
-        criteria.institutionLocations
-      ),
-      'Institution location matches',
-      `Required institution location: ${criteria.institutionLocations.join(', ')}`
-    );
-  }
-
-  // Course
-  if (criteria.courses?.length) {
-    check(
-      checkList(student.course, criteria.courses),
-      'Course condition matches',
-      `Eligible courses: ${criteria.courses.join(', ')}`
-    );
-  }
-
-  // Family income
-  if (criteria.maxIncome !== undefined) {
-    check(
-      student.annualIncome <= criteria.maxIncome,
-      'Family income is within the limit',
-      `Annual family income must not exceed ₹${criteria.maxIncome.toLocaleString('en-IN')}`
-    );
-  }
-
-  // Academic marks
-  if (criteria.minMarks !== undefined) {
-    check(
-      student.marksPercentage >= criteria.minMarks,
-      'Academic marks requirement satisfied',
-      `Minimum required marks: ${criteria.minMarks}%`
-    );
-  }
-
-  // Age
   const age = calculateAge(student.dateOfBirth);
 
-  if (
-    criteria.minAge !== undefined ||
-    criteria.maxAge !== undefined
-  ) {
-    const validAge =
-      age >= 0 &&
-      (criteria.minAge === undefined || age >= criteria.minAge) &&
-      (criteria.maxAge === undefined || age <= criteria.maxAge);
-
-    check(
-      validAge,
-      'Age requirement satisfied',
-      age < 0
-        ? 'Valid date of birth is required to check age'
-        : `Required age: ${criteria.minAge ?? 0}–${criteria.maxAge ?? 'No upper limit'} years`
-    );
+  if (criteria.minAge !== undefined || criteria.maxAge !== undefined) {
+    if (age === null) {
+      reasons.push("Enter a valid date of birth to check the age requirement.");
+    } else {
+      if (criteria.minAge !== undefined && age < criteria.minAge) {
+        reasons.push(`Minimum age for this scheme is ${criteria.minAge}.`);
+      }
+      if (criteria.maxAge !== undefined && age > criteria.maxAge) {
+        reasons.push(`Maximum age for this scheme is ${criteria.maxAge}.`);
+      }
+      if (
+        (criteria.minAge === undefined || age >= criteria.minAge) &&
+        (criteria.maxAge === undefined || age <= criteria.maxAge)
+      ) {
+        matchedConditions.push("Age requirement matches");
+      }
+    }
   }
 
-  // School history
-  if (criteria.schoolHistoryAny?.length) {
-    const matched = student.schoolHistory.some(
-      history => criteria.schoolHistoryAny!.includes(history)
-    );
-
-    check(
-      matched,
-      'School history condition matches',
-      `Required school background: ${criteria.schoolHistoryAny.join(' or ')}`
-    );
+  if (criteria.maxIncome !== undefined) {
+    if (student.annualIncome > criteria.maxIncome) {
+      reasons.push(
+        `Recorded family income limit is ₹${criteria.maxIncome.toLocaleString("en-IN")}.`,
+      );
+    } else {
+      matchedConditions.push("Family income is within the recorded limit");
+    }
   }
 
-  // Parent occupation
-  if (criteria.parentOccupations?.length) {
-    check(
-      checkList(
-        student.parentOccupation,
-        criteria.parentOccupations
-      ),
-      'Parent occupation condition matches',
-      `Required parent occupation: ${criteria.parentOccupations.join(', ')}`
-    );
+  if (criteria.minMarks !== undefined) {
+    if (student.marksPercentage < criteria.minMarks) {
+      reasons.push(`Minimum marks required: ${criteria.minMarks}%.`);
+    } else {
+      matchedConditions.push("Marks requirement matches");
+    }
   }
 
-  // Disability
   if (criteria.minDisabilityPercentage !== undefined) {
-    check(
-      student.disability &&
-      (student.disabilityPercentage ?? 0) >=
-        criteria.minDisabilityPercentage,
-      'Disability requirement satisfied',
-      `Requires disability certification of at least ${criteria.minDisabilityPercentage}%`
-    );
+    if (
+      !student.disability ||
+      (student.disabilityPercentage ?? 0) < criteria.minDisabilityPercentage
+    ) {
+      reasons.push(
+        `A disability percentage of at least ${criteria.minDisabilityPercentage}% is recorded as required.`,
+      );
+    } else {
+      matchedConditions.push("Disability percentage requirement matches");
+    }
   }
 
-  // Special circumstances
-  if (criteria.specialCircumstances?.length) {
-    const matched = student.specialCircumstances.some(
-      circumstance =>
-        criteria.specialCircumstances!.includes(circumstance)
-    );
+  const verificationPending =
+    scholarship.verificationStatus !== "Verified";
 
-    check(
-      matched,
-      'Special circumstance condition matches',
-      `Required circumstance: ${criteria.specialCircumstances.join(' or ')}`
-    );
-  }
-
-  // Religion, only when explicitly required
-  if (criteria.religions?.length) {
-    check(
-      checkList(student.religion ?? '', criteria.religions),
-      'Religion condition matches',
-      'Religion does not meet the specified scheme condition'
-    );
-  }
-
-  // Hostel status
-  if (criteria.hostelStatuses?.length) {
-    check(
-      checkList(student.hostelStatus, criteria.hostelStatuses),
-      'Hostel status matches',
-      `Required status: ${criteria.hostelStatuses.join(', ')}`
-    );
-  }
-
-  // Fresh or renewal
-  if (criteria.applicationTypes?.length) {
-    check(
-      checkList(student.applicationType, criteria.applicationTypes),
-      'Application type matches',
-      `Application type must be: ${criteria.applicationTypes.join(', ')}`
+  if (verificationPending && reasons.length === 0) {
+    reasons.push(
+      "Preliminary match only: this scheme's official eligibility rules still need verification.",
     );
   }
 
   return {
     scholarship,
-    eligible: reasons.length === 0,
+    eligible: reasons.length === 0 && !verificationPending,
     reasons,
-    matchedConditions
+    matchedConditions,
   };
 }
 
 export function findEligibleScholarships(
+  scholarships: Scholarship[],
   student: StudentProfile,
-  scholarships: Scholarship[]
 ): EligibilityResult[] {
-  return scholarships.map(scholarship =>
-    checkEligibility(student, scholarship)
+  return scholarships.map((scholarship) =>
+    checkEligibility(scholarship, student),
   );
 }
 
-export function getEligibilitySummary(
-  results: EligibilityResult[]
-) {
-  const eligible = results.filter(result => result.eligible);
-
-  const ineligible = results.filter(result => !result.eligible);
-
+export function getEligibilitySummary(results: EligibilityResult[]) {
   return {
     total: results.length,
-    eligibleCount: eligible.length,
-    ineligibleCount: ineligible.length,
-    eligible,
-    ineligible
+    eligible: results.filter((result) => result.eligible).length,
+    notEligible: results.filter(
+      (result) =>
+        !result.eligible &&
+        result.scholarship.verificationStatus === "Verified",
+    ).length,
+    needsVerification: results.filter(
+      (result) =>
+        result.scholarship.verificationStatus !== "Verified",
+    ).length,
   };
 }
