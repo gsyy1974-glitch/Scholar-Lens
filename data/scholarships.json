@@ -150,7 +150,7 @@
     "benefits": "Fees and other educational assistance as prescribed by the scheme.",
     "documents": ["BC community certificate", "Income certificate where applicable", "Previous marksheet", "Admission proof", "Bank details"],
     "officialUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
-    "applicationUrl": "https://bcmbcmw.tn.gov.in/",
+   "applicationUrl": "https://bcmbcscholarship.tn.gov.in/"
     "status": "Unverified",
     "verificationStatus": "Needs verification"
   },
@@ -168,7 +168,7 @@
     "benefits": "Educational assistance according to official scheme conditions.",
     "documents": ["Community certificate", "Previous marksheet", "Admission proof", "Bank details"],
     "officialUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
-    "applicationUrl": "https://bcmbcmw.tn.gov.in/",
+    "applicationUrl": "https://bcmbcscholarship.tn.gov.in/"
     "status": "Unverified",
     "verificationStatus": "Needs verification"
   },
