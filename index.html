@@ -1,159 +1,676 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Scholar Lens helps students explore government scholarships and education assistance schemes in India and Tamil Nadu.">
-<title>Scholar Lens | Find support for your education</title>
+<title>Scholar Lens | Government Scholarship Finder</title>
 <style>
-:root{--navy:#172554;--blue:#3157c8;--ink:#182230;--muted:#657286;--bg:#f5f7fb;--line:#e3e8f1;--white:#fff;--teal:#0f766e;--amber:#a16207;--red:#b42318}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-a{color:var(--blue)}button,input,select{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.brand{font-weight:850;color:var(--navy);font-size:1.22rem;letter-spacing:-.5px}.brand span{color:var(--blue)}nav{display:flex;gap:7px;flex-wrap:wrap}nav a{text-decoration:none;color:#42506a;padding:8px 10px;border-radius:9px;font-size:.91rem;font-weight:600}nav a:hover{background:#eef2ff;color:var(--blue)}
-.hero{background:linear-gradient(125deg,#172554,#2848a3);color:#fff;padding:62px 0 55px}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:.75rem;font-weight:800;color:#c7d2fe}.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;margin:12px 0 16px;letter-spacing:-1.6px}.hero p{color:#e0e7ff;max-width:650px;font-size:1.06rem}.hero-card{background:#ffffff15;border:1px solid #ffffff35;border-radius:18px;padding:22px}.hero-card strong{display:block;font-size:1.15rem;margin-bottom:7px}.hero-card p{font-size:.93rem;margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:11px 17px;background:var(--blue);color:#fff;text-decoration:none;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.light{background:#fff;color:var(--navy);margin-top:12px}.btn.outline{background:#fff;color:var(--blue);border:1px solid #cbd5e1}.btn.small{padding:7px 10px;font-size:.86rem}
-section{padding:42px 0;scroll-margin-top:82px}.section-head{margin-bottom:22px}.section-head h2{font-size:1.75rem;letter-spacing:-.5px;margin:0 0 5px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 3px 12px #17255408}.card h3{margin:5px 0 8px;color:var(--navy);font-size:1.08rem}.card p{margin:5px 0;color:#596579;font-size:.94rem}.icon{font-size:1.45rem}.tag{display:inline-block;border-radius:30px;padding:4px 9px;background:#eef2ff;color:#3049a1;font-size:.76rem;font-weight:750;margin:2px 4px 2px 0}.tag.green{background:#e6f5ef;color:#176b4a}.tag.amber{background:#fff4d6;color:#895900}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}.field small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}.field input,.field select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid #b8c7ff;border-color:var(--blue)}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{background:#fff8e7;border-left:4px solid #d69e22;padding:12px 14px;border-radius:8px;color:#694d13;font-size:.88rem;margin:14px 0}
-.results{margin-top:22px}.result-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;margin:12px 0}.result-card h3{margin:0 0 5px;color:var(--navy)}.result-card p{margin:6px 0;color:#566276}.result-card .meta{font-size:.84rem;color:var(--muted)}.status{display:inline-block;font-size:.76rem;font-weight:800;border-radius:30px;padding:4px 9px;background:#fff4d6;color:#805500}.status.match{background:#e6f5ef;color:#176b4a}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select{padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:white}.scheme-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.scheme-card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}.scheme-card h3{margin:7px 0;color:var(--navy);font-size:1.04rem}.scheme-card p{font-size:.9rem;color:#586579;margin:5px 0}.scheme-card .bottom{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}.scheme-card details{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}.scheme-card summary{cursor:pointer;color:var(--blue);font-weight:750;font-size:.9rem}.scheme-card ul{padding-left:19px;color:#566276;font-size:.88rem}.scheme-card li{margin:5px 0}
-.compare-controls{display:flex;gap:10px;flex-wrap:wrap}.compare-controls select{min-width:220px;padding:10px;border:1px solid #cbd5e1;border-radius:9px}.table-wrap{overflow-x:auto;margin-top:15px}table{border-collapse:collapse;width:100%;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.9rem}th{background:#eef2ff;color:var(--navy)}
-.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.check{background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.check label{display:flex;gap:9px;align-items:flex-start;font-size:.91rem}.check input{margin-top:5px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:9px 0}.faq summary{font-weight:750;color:var(--navy);cursor:pointer}.faq p{color:#596579;margin-bottom:0}
-footer{background:#172554;color:#dbe4ff;padding:28px 0;margin-top:25px}footer p{font-size:.86rem;margin:6px 0}footer a{color:#c7d2fe}
-.hidden{display:none!important}.muted{color:var(--muted)}.empty{padding:20px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:12px;grid-column:1/-1}
-@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.scheme-list{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{gap:2px}nav a{font-size:.83rem;padding:6px 7px}.hero{padding:42px 0}}
+:root{--navy:#172554;--blue:#3156a6;--ink:#172033;--muted:#667085;--line:#e5e9f2;--bg:#f6f8fc;--green:#087443}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,sans-serif}
+header{background:linear-gradient(120deg,#172554,#3156a6);color:white;padding:30px max(20px,calc((100% - 1120px)/2))}
+header h1{margin:0;font-size:30px}
+header p{margin:5px 0 0;color:#e1e9ff}
+nav{background:white;border-bottom:1px solid var(--line);display:flex;gap:8px;padding:10px max(16px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:5;overflow:auto}
+nav button{border:0;background:transparent;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer;white-space:nowrap}
+nav button.active,nav button:hover{background:#eaf0ff;color:var(--navy)}
+main{max-width:1120px;margin:25px auto;padding:0 18px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #1d2c4d08}
+h2{margin:0 0 6px;color:var(--navy);font-size:23px}
+h3{margin:0 0 5px;font-size:17px}
+.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-weight:bold;font-size:13px;color:#344054}
+.field input,.field select{padding:11px;border:1px solid #cfd6e4;border-radius:8px;font:inherit;width:100%;background:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.primary,.secondary{border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eef2f8;color:#24324a}
+.note{background:#f0f5ff;border-left:4px solid #5475c5;padding:13px;border-radius:8px;margin:14px 0}
+.warning{background:#fff8e8;border-left:4px solid #d69a2d;padding:13px;border-radius:8px;margin:14px 0}
+.hidden{display:none!important}
+.results{display:grid;gap:12px}
+.scheme{border:1px solid var(--line);border-radius:12px;padding:16px;background:white}
+.scheme-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{font-size:11px;font-weight:bold;border-radius:25px;padding:5px 9px;background:#edf2ff;color:#2b4b91;white-space:nowrap}
+.tag.tn{background:#e8f7ef;color:#087443}
+.scheme p{margin:8px 0;color:#4b5565}
+.meta{font-size:13px;color:#667085}
+.scheme a{color:#2852a3;font-weight:bold;text-decoration:none}
+.scheme a:hover{text-decoration:underline}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.stat{background:#f5f7fb;border:1px solid var(--line);border-radius:10px;padding:10px 15px}
+.stat b{font-size:21px;display:block;color:var(--navy)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:15px 0}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd3e1;border-radius:12px}
+footer{max-width:1120px;margin:25px auto;padding:0 18px 35px;color:#697386;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.panel{padding:16px}.scheme-top{display:block}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home" style="text-decoration:none">Scholar <span>Lens</span></a>
-<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#find">Find Scholarships</a><a href="#browse">Browse Schemes</a><a href="#compare">Compare</a><a href="#documents">Document Checklist</a><a href="#faq">FAQ</a></nav></div></header>
+
+<header>
+<h1>Scholar Lens</h1>
+<p>Discover government scholarships and education assistance opportunities</p>
+</header>
+
+<nav>
+<button class="active" data-page="find">Find Scholarships</button>
+<button data-page="browse">Browse Schemes</button>
+<button data-page="about">About Scholar Lens</button>
+</nav>
 
 <main>
-<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Student support • India + Tamil Nadu</div><h1>Find education support with greater clarity.</h1><p>Scholar Lens helps students explore government scholarships and education assistance, understand key eligibility conditions, prepare documents and reach official sources.</p><a class="btn light" href="#find">Check possible eligibility →</a></div><div class="hero-card"><strong>How Scholar Lens works</strong><p>1. Enter your education details.</p><p>2. Review schemes that may fit your profile.</p><p>3. Check conditions and documents.</p><p>4. Verify details with the official department before applying.</p></div></div></section>
 
-<section><div class="wrap"><div class="section-head"><h2>What you can do here</h2><p>A single place to explore different forms of education support.</p></div><div class="grid">
-<div class="card"><div class="icon">🎓</div><h3>Discover scholarships</h3><p>Explore Central and Tamil Nadu government scholarship opportunities.</p></div>
-<div class="card"><div class="icon">🧾</div><h3>Understand assistance</h3><p>Find fee waivers, concessions and reimbursements separately from cash scholarships.</p></div>
-<div class="card"><div class="icon">📋</div><h3>Prepare to apply</h3><p>Review common documents and follow official links for current instructions.</p></div>
-</div></div></section>
+<section id="find" class="page">
+<div class="panel">
+<h2>Find scholarships for your education</h2>
+<p class="sub">Enter your details to discover government scholarships and education assistance that may apply to you.</p>
 
-<section id="find"><div class="wrap"><div class="section-head"><h2>Find possible schemes</h2><p>Enter only the details relevant to your education. Your answers are processed in this browser and are not sent to a server.</p></div>
-<div class="panel"><form id="eligibilityForm"><div class="form-grid">
-<div class="field"><label for="level">Education level *</label><select id="level" required><option value="">Select</option><option>School</option><option>Diploma</option><option>ITI</option><option>Undergraduate</option><option>Postgraduate</option><option>PhD</option></select></div>
-<div class="field"><label for="state">Domicile / state *</label><select id="state" required><option value="">Select</option><option value="TN">Tamil Nadu</option><option value="OTHER">Other Indian state</option><option value="UNKNOWN">Not sure</option></select><small>Some Tamil Nadu schemes require Tamil Nadu nativity, not just current residence.</small></div>
-<div class="field"><label for="community">Community *</label><select id="community" required><option value="">Select</option><option>SC</option><option>Christian Adi Dravidar</option><option>ST</option><option>BC</option><option>MBC</option><option>DNC</option><option>General</option><option>Other / Not sure</option></select></div>
-<div class="field"><label for="income">Annual family income *</label><select id="income" required><option value="">Select</option><option value="1">Below ₹1 lakh</option><option value="2">₹1 lakh–₹2.5 lakh</option><option value="3">₹2.5 lakh–₹4.5 lakh</option><option value="4">Above ₹4.5 lakh</option><option value="0">Not sure</option></select></div>
-<div class="field"><label for="institution">Institution type *</label><select id="institution" required><option value="">Select</option><option>Government</option><option>Government-aided</option><option>Private</option><option>Not sure</option></select></div>
-<div class="field"><label for="course">Course / programme</label><select id="course"><option value="">Select if applicable</option><option>Arts / Science degree</option><option>Professional degree</option><option>Polytechnic diploma</option><option>ITI</option><option>Other / Not sure</option></select></div>
-<div class="field"><label for="gender">Gender (for gender-specific schemes)</label><select id="gender"><option value="">Prefer not to say / Not sure</option><option>Girl / Woman</option><option>Boy / Man</option><option>Other</option></select></div>
-<div class="field"><label for="year">Current year of study</label><select id="year"><option value="">Select if applicable</option><option>Class 9–10</option><option>Class 11–12</option><option>First year</option><option>Second year</option><option>Third year</option><option>Fourth year or later</option><option>Not sure</option></select></div>
-<div class="field"><label for="mode">Mode of study</label><select id="mode"><option value="">Not sure</option><option>Regular / full-time</option><option>Distance / correspondence</option><option>Online</option></select></div>
-<div class="field"><label for="hostel">Hostel status</label><select id="hostel"><option value="">Not sure</option><option value="NO">Day scholar / no hostel</option><option value="GOV">Government hostel</option><option value="PAID">Paid college / institutional hostel</option><option value="OTHER">Other hostel</option></select></div>
-<div class="field"><label for="nativeTN">Are you a native of Tamil Nadu?</label><select id="nativeTN"><option value="">Not sure</option><option value="YES">Yes</option><option value="NO">No</option></select></div>
-<div class="field"><label for="schoolHistory">Studied continuously from Classes 6–12 in a Government school or Government-aided Tamil-medium school?</label><select id="schoolHistory"><option value="">Not sure / Not applicable</option><option value="YES">Yes</option><option value="NO">No</option></select></div>
-<div class="field"><label for="xii">Class XII percentile (if applicable)</label><input id="xii" type="number" min="0" max="100" step=".01" placeholder="Enter percentile from 0 to 100"><small>Do not enter percentage marks unless your board's official percentile is known.</small></div>
-<div class="field"><label for="regular">Are you studying in a recognised institution?</label><select id="regular"><option value="">Not sure</option><option value="YES">Yes</option><option value="NO">No</option></select></div>
-</div><div class="notice">This tool gives preliminary rule-based indications only. It does not access government databases, verify certificates or submit applications. Final eligibility is decided by the relevant department.</div>
-<div class="form-actions"><button class="btn" type="submit">Find possible schemes</button><button class="btn outline" type="reset" id="resetForm">Clear form</button></div></form>
-<div id="results" class="results" aria-live="polite"></div></div></div></section>
+<div class="note">
+<b>Coverage:</b> Central Government schemes across India and Tamil Nadu State Government schemes. Education levels include school, ITI, diploma, undergraduate, postgraduate and PhD.
+</div>
 
-<section id="browse"><div class="wrap"><div class="section-head"><h2>Browse schemes</h2><p>Explore the currently listed schemes. Some schemes need more profile details or current-year confirmation.</p></div>
-<div class="toolbar"><input id="searchSchemes" type="search" placeholder="Search by scheme or community…" aria-label="Search schemes"><select id="categoryFilter"><option value="all">All categories</option><option value="Central Government">Central Government</option><option value="Tamil Nadu">Tamil Nadu</option><option value="Education Assistance">Education Assistance</option></select></div>
-<div id="schemeList" class="scheme-list"></div></div></section>
+<form id="profileForm">
+<div class="grid">
 
-<section id="compare"><div class="wrap"><div class="section-head"><h2>Compare schemes</h2><p>Select two listed schemes to compare their key features.</p></div><div class="panel"><div class="compare-controls"><select id="compareA" aria-label="First scheme"></select><select id="compareB" aria-label="Second scheme"></select><button class="btn" id="compareBtn" type="button">Compare</button></div><div id="comparison" class="table-wrap"></div></div></div></section>
+<div class="field">
+<label>Domicile state</label>
+<select id="state">
+<option value="">Select state</option>
+<option value="Tamil Nadu">Tamil Nadu</option>
+<option value="other">Other Indian State</option>
+</select>
+</div>
 
-<section id="documents"><div class="wrap"><div class="section-head"><h2>Common document checklist</h2><p>Tick documents as you prepare. The exact list differs by scheme and application year.</p></div><div class="checklist" id="docChecklist">
-<div class="check"><label><input type="checkbox"> Aadhaar or other identity document, if required</label></div>
-<div class="check"><label><input type="checkbox"> Community / caste certificate, if applicable</label></div>
-<div class="check"><label><input type="checkbox"> Income certificate, if applicable</label></div>
-<div class="check"><label><input type="checkbox"> Previous examination mark sheet</label></div>
-<div class="check"><label><input type="checkbox"> Current admission / bonafide certificate</label></div>
-<div class="check"><label><input type="checkbox"> Bank passbook / account details as required</label></div>
-<div class="check"><label><input type="checkbox"> Hostel residence proof, if applicable</label></div>
-<div class="check"><label><input type="checkbox"> School study certificate, if required</label></div>
-<div class="check"><label><input type="checkbox"> Fee receipt / fee structure, if required</label></div>
-<div class="check"><label><input type="checkbox"> Disability certificate, if applicable</label></div>
-</div><p class="muted" style="font-size:.86rem;margin-top:12px">Do not upload certificates or bank details to this demo website. Check the official portal for the current document list and safe submission process.</p></div></section>
+<div class="field">
+<label>Education level</label>
+<select id="level">
+<option value="">Select level</option>
+<option value="school">School</option>
+<option value="iti">ITI</option>
+<option value="diploma">Diploma / Polytechnic</option>
+<option value="ug">Undergraduate (UG)</option>
+<option value="pg">Postgraduate (PG)</option>
+<option value="phd">PhD / Research</option>
+</select>
+</div>
 
-<section id="faq"><div class="wrap"><div class="section-head"><h2>Frequently asked questions</h2></div><div class="faq">
-<details><summary>Does a “possible match” mean I will receive the scholarship?</summary><p>No. It only means some details appear consistent with the listed conditions. The department or institution checks the full application and supporting documents.</p></details>
-<details><summary>Why does a scheme say “Needs confirmation”?</summary><p>One or more important conditions may be missing, may depend on the course or institution, or may need confirmation from the latest official notification.</p></details>
-<details><summary>Are scholarships and education assistance the same?</summary><p>No. A scholarship may provide financial support directly to a student. Education assistance can also include fee waivers, concessions or reimbursement of eligible fees.</p></details>
-<details><summary>Does Scholar Lens apply on my behalf?</summary><p>No. Scholar Lens is an information and preliminary matching tool. Applications must be made through the official portal or institution named by the government.</p></details>
-<details><summary>Are scheme details guaranteed to be current?</summary><p>No. Scheme rules, dates and application windows can change. Always open the official source linked on each scheme card and check the latest academic-year notification.</p></details>
-<details><summary>Why are some schemes not included in the eligibility results?</summary><p>The current matching rules cover only selected schemes for which basic conditions are listed. Other schemes may have additional conditions and are not automatically assessed.</p></details>
-</div></div></section>
+<div class="field">
+<label>Current class / year</label>
+<input id="year" placeholder="Example: Class 11 or 2nd year">
+</div>
+
+<div class="field">
+<label>Gender</label>
+<select id="gender">
+<option value="">Prefer not to say</option>
+<option value="female">Female</option>
+<option value="male">Male</option>
+<option value="other">Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>Community / category</label>
+<select id="category">
+<option value="">Select category</option>
+<option value="sc">SC</option>
+<option value="st">ST</option>
+<option value="obc">OBC</option>
+<option value="ebc">EBC</option>
+<option value="dnt">DNT</option>
+<option value="ews">EWS</option>
+<option value="bc">Tamil Nadu BC</option>
+<option value="mbc">Tamil Nadu MBC</option>
+<option value="dnc">Tamil Nadu DNC</option>
+<option value="general">General / Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>Annual family income (₹)</label>
+<input id="income" type="number" min="0" placeholder="Enter annual income">
+</div>
+
+<div class="field">
+<label>Person with benchmark disability?</label>
+<select id="disability">
+<option value="">Select</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+</div>
+
+<div class="field">
+<label>Notified minority community?</label>
+<select id="minority">
+<option value="">Select</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+</div>
+
+<div class="field">
+<label>Hosteller?</label>
+<select id="hostel">
+<option value="">Select</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+</div>
+
+<div class="field">
+<label>Previous qualifying exam marks (%)</label>
+<input id="marks" type="number" min="0" max="100" step="0.01" placeholder="If applicable">
+</div>
+
+<div class="field">
+<label>Institution type</label>
+<select id="institution">
+<option value="">Select</option>
+<option value="government">Government</option>
+<option value="aided">Government-aided</option>
+<option value="private">Private / Self-financing</option>
+<option value="central">Central institution (IIT/NIT etc.)</option>
+<option value="other">Other / Not sure</option>
+</select>
+</div>
+
+<div class="field">
+<label>Application type</label>
+<select id="application">
+<option value="">Select</option>
+<option value="fresh">Fresh</option>
+<option value="renewal">Renewal</option>
+</select>
+</div>
+
+<div class="field">
+<label>First graduate in family?</label>
+<select id="firstgrad">
+<option value="">Select</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+</div>
+
+<div class="field">
+<label>Single girl child?</label>
+<select id="single">
+<option value="">Select</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+</div>
+
+<div class="field">
+<label>Studied Classes 6–12 in TN Government / aided Tamil-medium schools continuously?</label>
+<select id="schoolhistory">
+<option value="">Select</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" type="submit">Find Matching Schemes</button>
+<button class="secondary" type="reset">Clear Details</button>
+</div>
+</form>
+</div>
+
+<div id="matchArea" class="panel hidden">
+<h2>Your matching schemes</h2>
+<p class="sub">Review the conditions and official application information for each result.</p>
+<div id="matchStats" class="stats"></div>
+<div id="matches" class="results"></div>
+</div>
+</section>
+
+<section id="browse" class="page hidden">
+<div class="panel">
+<h2>Browse Government Schemes</h2>
+<p class="sub">Search the scheme directory by name, government or education level.</p>
+<div class="filters">
+<div class="field">
+<label>Search schemes</label>
+<input id="search" placeholder="Search by scheme name or keyword">
+</div>
+<div class="field">
+<label>Government</label>
+<select id="sourceFilter">
+<option value="">All</option>
+<option value="Central">Central Government</option>
+<option value="Tamil Nadu">Tamil Nadu Government</option>
+</select>
+</div>
+<div class="field">
+<label>Education level</label>
+<select id="levelFilter">
+<option value="">All levels</option>
+<option value="school">School</option>
+<option value="iti">ITI</option>
+<option value="diploma">Diploma</option>
+<option value="ug">UG</option>
+<option value="pg">PG</option>
+<option value="phd">PhD / Research</option>
+</select>
+</div>
+</div>
+<div id="directory" class="results"></div>
+</div>
+</section>
+
+<section id="about" class="page hidden">
+<div class="panel">
+<h2>About Scholar Lens</h2>
+<p>Scholar Lens is a student-focused scholarship discovery and preliminary eligibility-matching website.</p>
+
+<h3>How it helps students</h3>
+<ul>
+<li>Find relevant Central Government and Tamil Nadu Government schemes.</li>
+<li>Search support for school, ITI, diploma, UG, PG and research education.</li>
+<li>Understand important eligibility conditions.</li>
+<li>Access official government information and application portals.</li>
+<li>Identify conditions that need further checking before applying.</li>
+</ul>
+
+<div class="warning">
+<b>Important information:</b> A potential match is not a guarantee of receiving financial assistance. The concerned government department makes the final eligibility and award decision. Scheme rules, income limits, application dates and benefits can change. Always read the latest official notification before applying.
+</div>
+
+<h3>Official portals</h3>
+<ul>
+<li><a href="https://scholarships.gov.in/All-Scholarships" target="_blank" rel="noopener">National Scholarship Portal – Central schemes</a></li>
+<li><a href="https://www.ugc.gov.in/Home/student_Corner" target="_blank" rel="noopener">UGC – Scholarships and fellowships</a></li>
+<li><a href="https://bcmbcmw.tn.gov.in/welfschemes.htm" target="_blank" rel="noopener">Tamil Nadu BC, MBC and DNC Welfare Department</a></li>
+<li><a href="https://tndce.tn.gov.in/Home/scholarship" target="_blank" rel="noopener">Tamil Nadu Directorate of Collegiate Education</a></li>
+<li><a href="https://tils.tn.gov.in/schemes" target="_blank" rel="noopener">Pudhumai Penn and Tamil Pudhalvan</a></li>
+<li><a href="https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx" target="_blank" rel="noopener">Tamil Nadu e-Sevai service list</a></li>
+</ul>
+
+<p><b>Privacy:</b> This website does not ask for Aadhaar numbers, bank account numbers, passwords or OTPs. Do not enter such information into the profile form.</p>
+</div>
+</section>
+
 </main>
-<footer><div class="wrap"><strong>Scholar Lens</strong><p>Making scholarship and education-support information easier to explore.</p><p>Independent student project. Not an official government website and not affiliated with any government department.</p><p>Always verify eligibility, benefits, deadlines and application instructions through the official sources.</p></div></footer>
+
+<footer>
+Scholar Lens | Student Project | Government sources should always be checked before applying.
+</footer>
 
 <script>
 const schemes = [
-{id:"csss",name:"PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",category:"Central Government",type:"Scholarship",benefit:"₹12,000 per year for the first three years of undergraduate study; later-stage rates and conditions are governed by current guidelines.",communities:"Merit-based; all communities subject to scheme rules",levels:["Undergraduate"],incomeMax:4.5,conditions:["Must meet the prescribed Class XII board-wise percentile cut-off (commonly the above-80th-percentile criterion).","Regular course in a recognised institution; distance/correspondence study is not covered under the standard scheme rules.","Family income ceiling is ₹4.5 lakh per annum under the published guidelines.","Renewal requires meeting the prescribed academic-performance and attendance conditions.","Check current rules on combining this award with other scholarships or fee benefits."],source:"https://scholarships.gov.in/All-Scholarships",sourceName:"National Scholarship Portal – All Scholarships",status:"Needs confirmation"},
-{id:"ad-special",name:"Tamil Nadu State Special Post-Matric Scholarship – Adi Dravidar / Christian Adi Dravidar",category:"Tamil Nadu",type:"Scholarship",benefit:"Benefit equivalent to the applicable Union Post-Matric Scholarship amount, subject to state rules.",communities:"SC / Adi Dravidar and Christian Adi Dravidar",levels:["Diploma","ITI","Undergraduate","Postgraduate","PhD"],incomeMax:2.5,conditions:["For eligible Adi Dravidar and Christian Adi Dravidar students studying beyond Class X.","Parent/guardian annual income should not exceed ₹2.50 lakh.","State scheme is described for students unable to avail the Union Government Post-Matric Scholarship; confirm this condition with the department."],source:"https://www.tntribalwelfare.tn.gov.in/Pages/StatePostMatric.php",sourceName:"Tamil Nadu Tribal Welfare Department – State Special Post-Matric",status:"Needs confirmation"},
-{id:"st-post",name:"Tamil Nadu Post-Matric Scholarship for Scheduled Tribe Students",category:"Tamil Nadu",type:"Scholarship",benefit:"Annual maintenance allowance varies by course group and hosteller/day-scholar status. Published rates range from ₹2,300 to ₹12,000 per year.",communities:"ST only",levels:["Diploma","ITI","Undergraduate","Postgraduate","PhD"],incomeMax:2.5,conditions:["Scheduled Tribe students pursuing a recognised course beyond Class X.","Parent/guardian annual income should not exceed ₹2.50 lakh.","Amount depends on course group and hosteller/day-scholar status; check the department's current course-group classification."],source:"https://tntribalwelfare.tn.gov.in/Pages/PostMatric.php",sourceName:"Tamil Nadu Tribal Welfare Department – Post-Matric",status:"Needs confirmation"},
-{id:"st-higher",name:"Tamil Nadu Higher Education Special Scholarship for ST Students",category:"Tamil Nadu",type:"Scholarship",benefit:"₹7,500 per year for Degree/Polytechnic; ₹8,000 per year for Postgraduate/Professional courses, as stated by the department.",communities:"ST only",levels:["Diploma","Undergraduate","Postgraduate"],incomeMax:2.5,conditions:["ST students in recognised Government or Government-aided higher education institutions.","Must stay in a paid institutional/college hostel other than a Government hostel.","Parent/guardian annual income should not exceed ₹2.50 lakh."],source:"https://tntribalwelfare.tn.gov.in/Pages/HigherEducation.php",sourceName:"Tamil Nadu Tribal Welfare Department – Higher Education Special Scholarship",status:"Needs confirmation"},
-{id:"pudhumai",name:"Pudhumai Penn Scheme",category:"Tamil Nadu",type:"Scholarship / monthly assistance",benefit:"₹1,000 per month through Direct Benefit Transfer, subject to scheme rules.",communities:"Eligible girl students",levels:["Undergraduate","Diploma","ITI","Postgraduate"],incomeMax:null,conditions:["For eligible girl students who studied continuously from Classes 6 to 12 in Government schools or Government-aided Tamil-medium schools.","Gender and school-history conditions must be satisfied.","Application and institutional verification are handled through the UMIS process; confirm current rules."],source:"https://tils.tn.gov.in/schemes",sourceName:"Tamil Nadu Institute of Local Self Government – Government Schemes information",status:"Needs confirmation",gender:"Girl / Woman",schoolHistory:true},
-{id:"tamil-pudhalvan",name:"Tamil Pudhalvan Scheme",category:"Tamil Nadu",type:"Scholarship / monthly assistance",benefit:"₹1,000 per month through Direct Benefit Transfer, subject to scheme rules.",communities:"Eligible boy students",levels:["Undergraduate","Diploma","ITI","Postgraduate"],incomeMax:null,conditions:["For eligible boy students who studied continuously from Classes 6 to 12 in Government schools or Government-aided Tamil-medium schools.","Gender and school-history conditions must be satisfied.","Application and institutional verification are handled through the UMIS process; confirm current rules."],source:"https://tils.tn.gov.in/schemes",sourceName:"Tamil Nadu Institute of Local Self Government – Government Schemes information",status:"Needs confirmation",gender:"Boy / Man",schoolHistory:true},
-{id:"bc-degree",name:"Tamil Nadu BC / MBC / DNC Free Education – Three-year Degree Courses",category:"Education Assistance",type:"Tuition fee waiver and eligible fee support",benefit:"Tuition fee waiver and specified special/non-refundable compulsory fees, book money and examination fee support as notified.",communities:"BC / MBC / DNC",levels:["Undergraduate"],incomeMax:null,conditions:["For eligible students in three-year degree courses in Government and Government-aided Arts and Science colleges.","The department describes this degree free-education support as having no income condition.","Tamil Nadu nativity and community-list conditions apply to BC/MBC/DNC welfare benefits; confirm the course and fee coverage with the institution."],source:"https://bcmbcmw.tn.gov.in/welfschemes.htm",sourceName:"Tamil Nadu Backward Classes Welfare Department",status:"Needs confirmation",institution:["Government","Government-aided"],course:["Arts / Science degree"]},
-{id:"bc-diploma",name:"Tamil Nadu BC / MBC / DNC Free Education – Diploma Courses",category:"Education Assistance",type:"Tuition fee and eligible fee support",benefit:"Tuition fee, special fee, compulsory non-refundable fees, book money and examination fee support as prescribed.",communities:"BC / MBC / DNC",levels:["Diploma"],incomeMax:2.5,conditions:["For eligible students in Government or Government-aided Polytechnic colleges.","Annual parental income should not exceed ₹2.50 lakh.","First diploma holder/graduate condition applies as stated by the department; confirm details with the institution."],source:"https://bcmbcmw.tn.gov.in/welfschemes.htm",sourceName:"Tamil Nadu Backward Classes Welfare Department",status:"Needs confirmation",institution:["Government","Government-aided"],course:["Polytechnic diploma"]},
-{id:"bc-central",name:"Tamil Nadu BC / MBC / DNC Students in Central Educational Institutions",category:"Education Assistance",type:"Tuition and compulsory fee reimbursement",benefit:"Eligible tuition and compulsory fees reimbursed up to a maximum of ₹2 lakh per year, subject to notification and selection.",communities:"BC / MBC / DNC Tamil Nadu natives",levels:["Undergraduate","Postgraduate"],incomeMax:2.5,conditions:["Tamil Nadu native belonging to BC/MBC/DNC community.","UG/PG study in eligible Central Government institutions such as IITs, IIMs, NITs and Central Universities.","Annual family income should not exceed ₹2.50 lakh.","The 2026–27 district notice states other Central/State scholarship benefits may make the student ineligible; check the current notification."],source:"https://bcmbcmw.tn.gov.in/welfschemes.htm",sourceName:"Tamil Nadu Backward Classes Welfare Department",status:"Needs confirmation",institution:["Government"],course:["Other / Not sure","Professional degree","Arts / Science degree"]}
+{
+n:"National Means-cum-Merit Scholarship Scheme (NMMSS)",
+g:"Central",l:["school"],c:["all"],
+d:"Merit-based support for eligible students from economically weaker sections continuing school education. Class, school, income, marks and state-level selection test conditions apply.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"PM-USP Central Sector Scheme of Scholarship for College and University Students",
+g:"Central",l:["ug","pg"],c:["all"],
+d:"Merit-based scholarship for eligible students who passed Class XII in the prescribed percentile and entered regular college or university courses. Family income and renewal conditions apply.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"AICTE Pragati Scholarship – Technical Degree",
+g:"Central",l:["ug"],c:["all"],gender:"female",
+d:"Scholarship for eligible girl students admitted to AICTE-approved technical degree programmes. Admission, family income and institution approval conditions apply.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"AICTE Pragati Scholarship – Technical Diploma",
+g:"Central",l:["diploma"],c:["all"],gender:"female",
+d:"Scholarship for eligible girl students admitted to AICTE-approved technical diploma programmes. Check the current AICTE guidelines.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"AICTE Saksham Scholarship – Technical Degree",
+g:"Central",l:["ug"],c:["all"],disability:true,
+d:"For eligible students with benchmark disabilities in approved technical degree programmes. Disability, income and admission conditions apply.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"AICTE Saksham Scholarship – Technical Diploma",
+g:"Central",l:["diploma"],c:["all"],disability:true,
+d:"For eligible students with benchmark disabilities in approved technical diploma programmes.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"AICTE Swanath Scholarship – Technical Degree",
+g:"Central",l:["ug"],c:["all"],
+d:"For eligible students in approved technical degree programmes who fall under the scheme's specified orphan, COVID-19-affected or armed-forces/central-paramilitary martyr family categories. Specific proof and income conditions apply.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm the exact qualifying family circumstance."
+},
+{
+n:"AICTE Swanath Scholarship – Technical Diploma",
+g:"Central",l:["diploma"],c:["all"],
+d:"For eligible students in approved technical diploma programmes who meet the specified special family circumstances and other AICTE conditions.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm the exact qualifying family circumstance."
+},
+{
+n:"Ishan Uday Special Scholarship Scheme for North Eastern Region",
+g:"Central",l:["ug"],c:["all"],
+d:"For eligible students domiciled in the North Eastern Region pursuing eligible first-year degree courses. Not applicable to Tamil Nadu domicile.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Requires North Eastern Region domicile."
+},
+{
+n:"National Scholarship for Post Graduate Studies",
+g:"Central",l:["pg"],c:["all"],
+d:"For eligible students entering the first year of a regular full-time postgraduate degree in an eligible institution, subject to UGC conditions.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm first-year admission, age and course conditions."
+},
+{
+n:"PM-YASASVI Top Class Education in Schools for OBC, EBC and DNT Students",
+g:"Central",l:["school"],c:["obc","ebc","dnt"],max:250000,
+d:"For eligible OBC, EBC and DNT students studying in notified top-class schools. Class, income and school-list conditions apply.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"PM-YASASVI Top Class Education in College for OBC, EBC and DNT Students",
+g:"Central",l:["ug","pg"],c:["obc","ebc","dnt"],max:250000,
+d:"For eligible OBC, EBC and DNT students admitted to notified institutions and courses. Income and selection rules apply.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"Top Class Education for SC Students",
+g:"Central",l:["ug","pg"],c:["sc"],
+d:"For eligible SC students admitted to notified institutions and courses, subject to family-income ceiling, selection and current guidelines.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"National Fellowship and Scholarship for Higher Education of ST Students",
+g:"Central",l:["ug","pg","phd"],c:["st"],
+d:"Central support for eligible ST students in higher education. Scholarship and fellowship components have separate qualification, institution and selection conditions.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"Pre-Matric Scholarship for Students with Disabilities",
+g:"Central",l:["school"],c:["all"],disability:true,
+d:"For eligible students with benchmark disabilities in notified pre-matric classes, subject to disability, income and academic conditions.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"Post-Matric Scholarship for Students with Disabilities",
+g:"Central",l:["iti","diploma","ug","pg"],c:["all"],disability:true,
+d:"For eligible students with benchmark disabilities pursuing post-matric courses, subject to course, income and institution conditions.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"Scholarship for Top Class Education for Students with Disabilities",
+g:"Central",l:["ug","pg"],c:["all"],disability:true,
+d:"For eligible students with benchmark disabilities admitted to notified institutions and courses.",
+u:"https://scholarships.gov.in/All-Scholarships"
+},
+{
+n:"Financial Assistance to Wards of Beedi, Cine and Mine Workers – Pre-Matric",
+g:"Central",l:["school"],c:["all"],
+d:"For eligible children of workers covered by notified labour welfare categories. Worker identity and class conditions apply.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm parent's eligible worker category and employment proof."
+},
+{
+n:"Financial Assistance to Wards of Beedi, Cine and Mine Workers – Post-Matric",
+g:"Central",l:["iti","diploma","ug","pg"],c:["all"],
+d:"For eligible post-matric students whose parent or guardian belongs to a notified worker category.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm parent's eligible worker category and employment proof."
+},
+{
+n:"PM Scholarship Scheme for Wards of CAPFs and Assam Rifles Personnel",
+g:"Central",l:["ug","pg"],c:["all"],
+d:"For eligible dependent wards and widows of specified CAPF and Assam Rifles personnel. Service category, course and marks conditions apply.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm the parent's exact service category."
+},
+{
+n:"PM Scholarship Scheme for Wards of State and UT Police Personnel Martyred in Terror or Naxal Attacks",
+g:"Central",l:["ug","pg"],c:["all"],
+d:"For eligible wards of State or UT police personnel martyred in terror or Naxal attacks, subject to scheme conditions.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm the parent's service and martyr category."
+},
+{
+n:"ICAR National Talent Scholarship",
+g:"Central",l:["ug"],c:["all"],
+d:"For eligible students admitted to specified ICAR agricultural universities and programmes, subject to ICAR selection and admission rules.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm eligible ICAR university and course."
+},
+{
+n:"ICAR Postgraduate Scholarship",
+g:"Central",l:["pg"],c:["all"],
+d:"For eligible postgraduate students in specified agricultural and allied disciplines and institutions.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm eligible ICAR discipline and institution."
+},
+{
+n:"ICAR Junior Research Fellowship / Senior Research Fellowship",
+g:"Central",l:["pg","phd"],c:["all"],
+d:"Research fellowship support in specified agricultural and allied disciplines, subject to the applicable ICAR examination and fellowship rules.",
+u:"https://scholarships.gov.in/All-Scholarships",extra:"Confirm the relevant ICAR examination and discipline."
+},
+{
+n:"UGC Junior Research Fellowship",
+g:"Central",l:["phd"],c:["all"],
+d:"Research fellowship for candidates qualifying through the applicable UGC-NET/JRF route and meeting UGC eligibility and tenure rules.",
+u:"https://www.ugc.gov.in/Home/student_Corner",extra:"Confirm UGC-NET/JRF qualification and research admission."
+},
+{
+n:"Savitribai Jyotirao Phule Fellowship for Single Girl Child",
+g:"Central",l:["phd"],c:["all"],gender:"female",
+d:"UGC fellowship for eligible single girl child candidates pursuing PhD, subject to UGC age, admission and other conditions.",
+u:"https://www.ugc.gov.in/Home/student_Corner",extra:"Confirm single-girl-child and current UGC conditions."
+},
+{
+n:"Tamil Nadu BC/MBC/DNC Post-Matric Scholarship – College Students",
+g:"Tamil Nadu",l:["iti","diploma","pg","phd"],c:["bc","mbc","dnc"],max:250000,
+d:"For eligible Tamil Nadu BC, MBC and DNC students in ITI, polytechnic diploma, postgraduate, professional and PhD courses. Published department conditions include annual parental income up to ₹2.5 lakh. Eligible fees, book money and hostel support are governed by rules.",
+u:"https://bcmbcmw.tn.gov.in/welfschemes.htm"
+},
+{
+n:"Tamil Nadu BC/MBC/DNC Free Education – Three-Year Degree",
+g:"Tamil Nadu",l:["ug"],c:["bc","mbc","dnc"],inst:["government","aided"],
+d:"For eligible BC, MBC and DNC students in three-year degree courses in Government and Government-aided Arts and Science colleges. Tuition and prescribed fee support apply under department rules.",
+u:"https://bcmbcmw.tn.gov.in/welfschemes.htm"
+},
+{
+n:"Tamil Nadu BC/MBC/DNC Free Education – Diploma",
+g:"Tamil Nadu",l:["diploma"],c:["bc","mbc","dnc"],max:250000,
+d:"For eligible students in Government and Government-aided polytechnic diploma courses. Income and first-diploma or graduate conditions apply.",
+u:"https://bcmbcmw.tn.gov.in/welfschemes.htm",extra:"Confirm first diploma / graduate condition."
+},
+{
+n:"Tamil Nadu BC/MBC/DNC Free Education – Professional Courses",
+g:"Tamil Nadu",l:["ug"],c:["bc","mbc","dnc"],max:250000,
+d:"For eligible students admitted to professional courses through the prescribed Government quota or single-window process. First-graduate and income conditions apply.",
+u:"https://bcmbcmw.tn.gov.in/welfschemes.htm",extra:"Confirm admission quota and first-graduate condition."
+},
+{
+n:"Tamil Nadu BC/MBC/DNC Scholarship in Central Government Institutions",
+g:"Tamil Nadu",l:["ug","pg"],c:["bc","mbc","dnc"],max:250000,inst:["central"],
+d:"For Tamil Nadu natives belonging to BC, MBC or DNC communities studying UG or PG in eligible IITs, IIMs, IIITs, NITs and Central Universities. Reimbursement is subject to the prescribed fee ceiling and selection rules.",
+u:"https://bcmbcmw.tn.gov.in/welfschemes.htm"
+},
+{
+n:"Pudhumai Penn Scheme",
+g:"Tamil Nadu",l:["iti","diploma","ug"],c:["all"],gender:"female",
+d:"₹1,000 per month for eligible girl students who studied Classes 6–12 continuously in Government schools or Government-aided Tamil-medium schools and continue eligible higher education.",
+u:"https://tils.tn.gov.in/schemes",extra:"Confirm continuous school history, medium, management and eligible course."
+},
+{
+n:"Tamil Pudhalvan Scheme",
+g:"Tamil Nadu",l:["iti","diploma","ug"],c:["all"],gender:"male",
+d:"₹1,000 per month for eligible boy students with the prescribed continuous Classes 6–12 Government or Government-aided Tamil-medium school history who continue higher education.",
+u:"https://tils.tn.gov.in/schemes",extra:"Confirm continuous school history, medium, management and eligible course."
+},
+{
+n:"Tamil Nadu Post-Matric Scholarship for SC Students",
+g:"Tamil Nadu",l:["iti","diploma","ug","pg","phd"],c:["sc"],
+d:"Government of India post-matric scholarship for eligible SC students through the Tamil Nadu implementation process. Income, course, institution and other conditions apply.",
+u:"https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx"
+},
+{
+n:"Tamil Nadu Post-Matric Scholarship for ST Students",
+g:"Tamil Nadu",l:["iti","diploma","ug","pg","phd"],c:["st"],
+d:"Government of India post-matric scholarship for eligible ST students through the Tamil Nadu implementation process. Income, course, institution and other conditions apply.",
+u:"https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx"
+},
+{
+n:"Tamil Nadu State Special Scholarship for Post-Matric Students",
+g:"Tamil Nadu",l:["iti","diploma","ug","pg","phd"],c:["sc","st"],
+d:"State Special Scholarship for post-matric students listed by the Adi-Dravidar and Tribal Welfare Department. Specific current rules and benefits must be checked with the department.",
+u:"https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx"
+},
+{
+n:"Tamil Nadu Higher Education Special Scholarship Scheme",
+g:"Tamil Nadu",l:["ug","pg"],c:["sc","st"],
+d:"Higher Education Special Scholarship listed by the Adi-Dravidar and Tribal Welfare Department. Institution and current departmental rules apply.",
+u:"https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx"
+},
+{
+n:"Chief Minister Research Fellowship – Tamil Nadu",
+g:"Tamil Nadu",l:["phd"],c:["all"],
+d:"Research fellowship for eligible regular PhD scholars under the notified Tamil Nadu selection process. Discipline, institution and selection conditions apply.",
+u:"https://tndce.tn.gov.in/Home/scholarship",extra:"Confirm current notification, discipline and institution."
+},
+{
+n:"EVR Nagammai Scholarship",
+g:"Tamil Nadu",l:["pg"],c:["all"],gender:"female",
+d:"Scholarship listed by the Tamil Nadu Directorate of Collegiate Education for eligible women pursuing postgraduate Arts and Science studies. Check current marks, income and institution rules.",
+u:"https://tndce.tn.gov.in/Home/scholarship",extra:"Confirm current eligibility and application notice."
+},
+{
+n:"Rural Girls Incentive Scheme",
+g:"Tamil Nadu",l:["school"],c:["mbc","dnc"],gender:"female",
+d:"Incentive support for eligible rural girl students from specified communities and school classes, subject to current income and other department conditions.",
+u:"https://bcmbcmw.tn.gov.in/welfschemes.htm",extra:"Confirm rural residence, class and current income conditions."
+},
+{
+n:"Tamil Nadu Educational Assistance for BC/MBC Polytechnic Students",
+g:"Tamil Nadu",l:["diploma"],c:["bc","mbc"],
+d:"Educational assistance for eligible BC and MBC polytechnic students listed in the Tamil Nadu e-Sevai institutional services.",
+u:"https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx"
+},
+{
+n:"Tamil Nadu Educational Assistance for BC/MBC Professional Course Students",
+g:"Tamil Nadu",l:["ug","pg"],c:["bc","mbc"],
+d:"Educational assistance for eligible BC and MBC students in professional courses listed in Tamil Nadu e-Sevai institutional services.",
+u:"https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx"
+},
+{
+n:"Tamil Nadu Educational Assistance for BC/MBC Graduates",
+g:"Tamil Nadu",l:["ug","pg"],c:["bc","mbc"],
+d:"Educational assistance service for eligible BC and MBC graduates listed in the Tamil Nadu e-Sevai institutional service directory. Check the current department conditions.",
+u:"https://tnesevai.tn.gov.in/Pages/EsevaiServiceListInstitution.aspx"
+}
 ];
 
-const $=id=>document.getElementById(id);
-function schemeCard(s){return `<article class="scheme-card"><div><span class="tag">${s.category}</span><span class="tag green">${s.type}</span><h3>${s.name}</h3><p><strong>Benefit:</strong> ${s.benefit}</p><p><strong>Community:</strong> ${s.communities}</p><details><summary>View eligibility and conditions</summary><ul>${s.conditions.map(x=>`<li>${x}</li>`).join("")}</ul><p><strong>Official source:</strong> <a href="${s.source}" target="_blank" rel="noopener">${s.sourceName} ↗</a></p><p class="muted">Last reviewed for this project: December 2026. Recheck the latest notification before applying.</p></details></div><div class="bottom"><a class="btn outline small" href="${s.source}" target="_blank" rel="noopener">Official source ↗</a></div></article>`}
-function renderSchemes(){const q=$("searchSchemes").value.toLowerCase(),cat=$("categoryFilter").value;const filtered=schemes.filter(s=>(cat==="all"||s.category===cat)&&(s.name+" "+s.communities+" "+s.type).toLowerCase().includes(q));$("schemeList").innerHTML=filtered.length?filtered.map(schemeCard).join(""):`<div class="empty">No listed scheme matches that search. Try another keyword.</div>`}
-$("searchSchemes").addEventListener("input",renderSchemes);$("categoryFilter").addEventListener("change",renderSchemes);renderSchemes();
-
-function matchProfile(p,s){
- let reasons=[],missing=[];
- if(!s.levels.includes(p.level))return null;
- if(s.communities.includes("all communities")){}
- if(s.id==="csss"){
-   if(p.mode==="Distance / correspondence"||p.mode==="Online")return null;
-   if(p.income===4)return null;
-   if(p.income===0)missing.push("family income");
-   if(!p.xii)missing.push("Class XII percentile and board-wise cut-off");
-   else if(p.xii<=80) return null;
-   if(p.regular==="NO")return null;
-   if(p.regular!=="YES")missing.push("recognition of institution");
-   reasons.push("Your education level and some reported details may fit the broad scheme criteria.");
- } else {
-   const comms=s.id.startsWith("st-")?["ST"]:s.id==="ad-special"?["SC","Christian Adi Dravidar"]:s.id.startsWith("bc-")?["BC","MBC","DNC"]:[];
-   if(comms.length&&!comms.includes(p.community))return null;
-   if(s.id.startsWith("bc-")&&(p.state!=="TN"||p.nativeTN==="NO"))return null;
-   if(s.id.startsWith("bc-")&&p.nativeTN!=="YES")missing.push("Tamil Nadu nativity");
-   if(s.incomeMax!==null){if(p.income===4||p.income===3&&s.incomeMax===2.5)return null;if(p.income===0)missing.push("family income");}
-   if(s.gender&&p.gender&&p.gender!==s.gender)return null;
-   if(s.gender&&!p.gender)missing.push("gender");
-   if(s.schoolHistory&&p.schoolHistory==="NO")return null;
-   if(s.schoolHistory&&p.schoolHistory!=="YES")missing.push("continuous Classes 6–12 school history");
-   if(s.id==="st-higher"){
-     if(p.hostel==="GOV"||p.hostel==="NO")return null;
-     if(p.hostel!=="PAID")missing.push("paid institutional hostel status");
-     if(p.institution==="Private")return null;
-     if(p.institution!=="Government"&&p.institution!=="Government-aided")missing.push("Government/Government-aided institution");
-   }
-   if(s.id==="bc-degree"||s.id==="bc-diploma"){
-     if(p.institution==="Private")return null;
-     if(p.institution!=="Government"&&p.institution!=="Government-aided")missing.push("institution type");
-     if(s.id==="bc-degree"&&p.course&&p.course!=="Arts / Science degree")return null;
-     if(s.id==="bc-diploma"&&p.course&&p.course!=="Polytechnic diploma")return null;
-     if(!p.course)missing.push("course type");
-   }
-   if(s.id==="bc-central"&&p.institution!=="Government")missing.push("eligible Central Government institution");
-   if(s.id==="ad-special")missing.push("confirmation that Union Post-Matric Scholarship cannot be availed");
-   reasons.push("Your selected community and education level are consistent with the broad scheme description.");
- }
- if(p.level==="Undergraduate"||p.level==="Diploma"||p.level==="Postgraduate")reasons.push("The scheme covers your selected level, subject to its course and institution rules.");
- return {s,missing:[...new Set(missing)],reasons};
+function levelName(x){
+return ({school:"School",iti:"ITI",diploma:"Diploma",ug:"UG",pg:"PG",phd:"PhD / Research"})[x]||x;
 }
-$("eligibilityForm").addEventListener("submit",e=>{e.preventDefault();const p={level:$("level").value,state:$("state").value,community:$("community").value,income:Number($("income").value),institution:$("institution").value,course:$("course").value,gender:$("gender").value,year:$("year").value,mode:$("mode").value,hostel:$("hostel").value,nativeTN:$("nativeTN").value,schoolHistory:$("schoolHistory").value,xii:Number($("xii").value)||null,regular:$("regular").value};
-const matches=schemes.map(s=>matchProfile(p,s)).filter(Boolean);$("results").innerHTML=`<h3>Preliminary results</h3><p class="muted">These are possible leads, not confirmed eligibility decisions.</p>`+(matches.length?matches.map(m=>`<div class="result-card"><span class="status">${m.missing.length?"Needs confirmation":"Potential match — verify officially"}</span><h3>${m.s.name}</h3><p>${m.s.benefit}</p><p><strong>Why shown:</strong> ${m.reasons.join(" ")}</p>${m.missing.length?`<p><strong>Still to verify:</strong> ${m.missing.join("; ")}.</p>`:""}<p class="meta">Final decision rests with the relevant department. <a href="${m.s.source}" target="_blank" rel="noopener">Check official source ↗</a></p></div>`).join(""):`<div class="empty">No listed scheme could be identified from the details entered. This does not mean you are ineligible for all scholarships. Browse the scheme directory and check official portals.`);$("results").scrollIntoView({behavior:"smooth",block:"start"});});
-$("eligibilityForm").addEventListener("reset",()=>{$("results").innerHTML="";});
 
-function fillCompare(){["compareA","compareB"].forEach((id,i)=>{$(id).innerHTML=schemes.map((s,n)=>`<option value="${s.id}" ${n===i?"selected":""}>${s.name}</option>`).join("")})}
-fillCompare();$("compareBtn").addEventListener("click",()=>{const a=schemes.find(s=>s.id===$("compareA").value),b=schemes.find(s=>s.id===$("compareB").value);if(a.id===b.id){$("comparison").innerHTML="<p>Select two different schemes to compare.</p>";return;}const rows=[["Category",a.category,b.category],["Type",a.type,b.type],["Benefit",a.benefit,b.benefit],["Community",a.communities,b.communities],["Education levels",a.levels.join(", "),b.levels.join(", ")],["Conditions",[...a.conditions].join(" "),[...b.conditions].join(" ")],["Official source",`<a href="${a.source}" target="_blank" rel="noopener">Open source ↗</a>`,`<a href="${b.source}" target="_blank" rel="noopener">Open source ↗</a>`]];$("comparison").innerHTML=`<table><thead><tr><th>Feature</th><th>${a.name}</th><th>${b.name}</th></tr></thead><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;});
+function schemeCard(s){
+return `<article class="scheme">
+<div class="scheme-top">
+<div><h3>${s.n}</h3><div class="meta">${s.g} Government · ${s.l.map(levelName).join(", ")}</div></div>
+<span class="tag ${s.g==="Tamil Nadu"?"tn":""}">${s.g}</span>
+</div>
+<p>${s.d}</p>
+<a href="${s.u}" target="_blank" rel="noopener">Open official source ↗</a>
+</article>`;
+}
+
+function matchScheme(s,p){
+if(!s.l.includes(p.level))return null;
+if(s.g==="Tamil Nadu"&&p.state!=="Tamil Nadu")return null;
+if(s.c[0]!=="all"&&!s.c.includes(p.category))return null;
+if(s.gender&&p.gender&&s.gender!==p.gender)return null;
+if(s.disability&&p.disability==="no")return null;
+if(s.max&&p.income!==""&&Number(p.income)>s.max)return null;
+if(s.inst&&p.institution&&!s.inst.includes(p.institution)&&p.institution!=="other")return null;
+
+let checks=[];
+if(s.gender&&!p.gender)checks.push("Confirm the gender-specific eligibility condition.");
+if(s.disability&&p.disability!=="yes")checks.push("Confirm benchmark disability and certificate requirements.");
+if(s.max&&p.income==="")checks.push("Enter family income and check the scheme's income limit.");
+if(s.inst&&!p.institution)checks.push("Confirm your institution category.");
+if(s.extra)checks.push(s.extra);
+if(s.n==="Pudhumai Penn Scheme"||s.n==="Tamil Pudhalvan Scheme"){
+if(p.schoolhistory!=="yes")checks.push("Confirm continuous Classes 6–12 school history and school medium/management.");
+}
+if(s.n.includes("PM-USP"))checks.push("Confirm Class XII percentile, regular course and income requirements.");
+if(s.n.includes("NMMSS"))checks.push("Confirm class, school type, marks and state-level selection test.");
+if(s.n.includes("Top Class"))checks.push("Confirm the institution is on the current notified list.");
+if(s.n.includes("Pragati"))checks.push("Confirm AICTE approval, admission year and income conditions.");
+if(s.n.includes("Saksham"))checks.push("Confirm disability percentage, AICTE approval and income conditions.");
+if(s.n.includes("PG Studies"))checks.push("Confirm first-year regular PG admission and age conditions.");
+if(s.n.includes("ICAR"))checks.push("Confirm eligible ICAR course, university and selection route.");
+if(s.n.includes("UGC Junior"))checks.push("Confirm UGC-NET/JRF qualification and research admission.");
+return {s,checks:[...new Set(checks)]};
+}
+
+document.getElementById("profileForm").addEventListener("submit",function(e){
+e.preventDefault();
+let p={};
+["state","level","year","gender","category","income","disability","minority","hostel","marks","institution","application","firstgrad","single","schoolhistory"].forEach(k=>p[k]=document.getElementById(k).value);
+if(!p.state||!p.level){alert("Please select your domicile state and education level.");return;}
+
+let found=schemes.map(s=>matchScheme(s,p)).filter(Boolean);
+let clear=found.filter(x=>x.checks.length===0);
+let review=found.filter(x=>x.checks.length>0);
+document.getElementById("matchArea").classList.remove("hidden");
+document.getElementById("matchStats").innerHTML=`
+<div class="stat"><b>${found.length}</b>Potential schemes</div>
+<div class="stat"><b>${clear.length}</b>Basic profile conditions matched</div>
+<div class="stat"><b>${review.length}</b>Need more checks</div>`;
+
+let target=document.getElementById("matches");
+if(!found.length){
+target.innerHTML='<div class="empty">No scheme in this directory matched the details entered. This does not mean that no government support exists. Browse all schemes and check your institution or department welfare office for additional schemes.</div>';
+return;
+}
+
+target.innerHTML=found.map(x=>`
+<article class="scheme">
+<div class="scheme-top">
+<div><h3>${x.s.n}</h3><div class="meta">${x.s.g} Government · ${x.s.l.map(levelName).join(", ")}</div></div>
+<span class="tag ${x.checks.length?"":"tn"}">${x.checks.length?"Check conditions":"Basic profile match"}</span>
+</div>
+<p>${x.s.d}</p>
+${x.checks.length?`<p><b>Check before applying:</b></p><ul>${x.checks.map(c=>`<li>${c}</li>`).join("")}</ul>`:"<p><b>Next step:</b> Check the complete official guidelines and your institution's eligibility before applying.</p>"}
+<a href="${x.s.u}" target="_blank" rel="noopener">Open official source ↗</a>
+</article>`).join("");
+document.getElementById("matchArea").scrollIntoView({behavior:"smooth"});
+});
+
+function renderDirectory(){
+let q=document.getElementById("search").value.toLowerCase();
+let g=document.getElementById("sourceFilter").value;
+let l=document.getElementById("levelFilter").value;
+let arr=schemes.filter(s=>
+(!g||s.g===g)&&
+(!l||s.l.includes(l))&&
+(!q||(s.n+" "+s.d+" "+s.g).toLowerCase().includes(q))
+);
+document.getElementById("directory").innerHTML=arr.length?arr.map(schemeCard).join(""):'<div class="empty">No schemes match this search.</div>';
+}
+
+["search","sourceFilter","levelFilter"].forEach(id=>{
+document.getElementById(id).addEventListener("input",renderDirectory);
+});
+renderDirectory();
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.addEventListener("click",()=>{
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+document.getElementById(b.dataset.page).classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+});
+});
 </script>
 </body>
 </html>
