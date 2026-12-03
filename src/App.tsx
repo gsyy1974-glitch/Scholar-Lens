@@ -581,12 +581,13 @@ function ResultGroup({
           <p>{item.scholarship.description}</p>
 
           
-{Array.isArray(item.scholarship.benefits)
+
+{(Array.isArray(item.scholarship.benefits)
   ? item.scholarship.benefits
   : item.scholarship.benefits
     ? [item.scholarship.benefits]
     : []
-}.length > 0 && (
+).length > 0 && (
   <div className="scheme-detail">
     <strong>Benefits recorded</strong>
     <ul>
@@ -600,7 +601,8 @@ function ResultGroup({
       ))}
     </ul>
   </div>
-)
+)}
+
 
 
           {item.reasons.length > 0 && (
