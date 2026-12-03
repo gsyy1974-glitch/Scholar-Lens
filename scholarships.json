@@ -1,0 +1,213 @@
+
+[
+  {
+    "id": "central-nmms",
+    "name": "National Means-cum-Merit Scholarship Scheme (NMMS)",
+    "provider": "Department of School Education and Literacy, Government of India",
+    "category": "Central Government",
+    "description": "Merit-cum-means scholarship for eligible students continuing secondary education.",
+    "educationLevels": ["Secondary", "Higher Secondary"],
+    "criteria": {},
+    "benefits": "Scholarship assistance as specified in the official scheme guidelines.",
+    "documents": ["Previous examination marksheet", "Income certificate", "Community certificate if applicable", "Bank account details", "Aadhaar or other prescribed identity document", "School verification"],
+    "officialUrl": "https://dsel.education.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-csss",
+    "name": "PM-USP Central Sector Scheme of Scholarship for College and University Students",
+    "provider": "Department of Higher Education, Government of India",
+    "category": "Central Government",
+    "description": "Merit-based financial assistance for eligible students pursuing higher education.",
+    "educationLevels": ["Undergraduate", "Postgraduate"],
+    "criteria": {},
+    "benefits": "Financial assistance according to the current official scheme guidelines.",
+    "documents": ["Class 12 marksheet", "Income certificate if required", "Bank account details", "Aadhaar details", "College admission proof"],
+    "officialUrl": "https://www.education.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-disability-pre",
+    "name": "Pre-Matric Scholarship for Students with Disabilities",
+    "provider": "Department of Empowerment of Persons with Disabilities, Government of India",
+    "category": "Central Government",
+    "description": "Financial assistance for eligible school students with disabilities.",
+    "educationLevels": ["Primary", "Middle School", "Secondary", "Higher Secondary"],
+    "criteria": {
+      "minDisabilityPercentage": 40
+    },
+    "benefits": "Assistance as prescribed in the applicable official guidelines.",
+    "documents": ["Disability certificate or UDID", "Previous examination marksheet", "Income certificate", "Bank details", "School certificate"],
+    "officialUrl": "https://depwd.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-disability-post",
+    "name": "Post-Matric Scholarship for Students with Disabilities",
+    "provider": "Department of Empowerment of Persons with Disabilities, Government of India",
+    "category": "Central Government",
+    "description": "Scholarship assistance for eligible students with disabilities pursuing post-matric education.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate", "PhD", "Research"],
+    "criteria": {
+      "minDisabilityPercentage": 40
+    },
+    "benefits": "Assistance according to official course and scholarship rules.",
+    "documents": ["Disability certificate or UDID", "Income certificate", "Previous marksheet", "Admission proof", "Bank details"],
+    "officialUrl": "https://depwd.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-sc-post",
+    "name": "Post-Matric Scholarship for SC Students",
+    "provider": "Ministry of Social Justice and Empowerment, Government of India",
+    "category": "Central Government",
+    "description": "Financial assistance for eligible Scheduled Caste students pursuing post-matric education.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate", "PhD", "Research"],
+    "criteria": {
+      "communities": ["SC"]
+    },
+    "benefits": "Academic fee and maintenance assistance subject to scheme rules.",
+    "documents": ["SC community certificate", "Income certificate", "Previous marksheet", "Admission proof", "Bank details"],
+    "officialUrl": "https://socialjustice.gov.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "central-st-post",
+    "name": "Post-Matric Scholarship for ST Students",
+    "provider": "Ministry of Tribal Affairs, Government of India",
+    "category": "Central Government",
+    "description": "Financial assistance for eligible Scheduled Tribe students pursuing post-matric education.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate", "PhD", "Research"],
+    "criteria": {
+      "communities": ["ST"]
+    },
+    "benefits": "Assistance according to the official scheme guidelines.",
+    "documents": ["ST community certificate", "Income certificate", "Previous marksheet", "Admission proof", "Bank details"],
+    "officialUrl": "https://tribal.nic.in/",
+    "applicationUrl": "https://scholarships.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-pudhumai-penn",
+    "name": "Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme (Pudhumai Penn)",
+    "provider": "Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Monthly financial assistance for eligible girl students continuing higher education after the specified government-school background.",
+    "educationLevels": ["Undergraduate", "Diploma", "ITI"],
+    "criteria": {
+      "genders": ["Girl/Woman"],
+      "domiciles": ["Tamil Nadu"],
+      "schoolHistoryAny": ["Government Classes 6-12", "Government Aided Tamil Medium Classes 6-12"]
+    },
+    "benefits": "₹1,000 per month, subject to official scheme conditions.",
+    "documents": ["School study certificate", "Community certificate", "Income certificate", "Bank passbook", "Aadhaar card", "College admission proof"],
+    "officialUrl": "https://www.tn.gov.in/",
+    "applicationUrl": "https://umisdashboard.tnega.org/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-tamil-pudhalvan",
+    "name": "Tamil Pudhalvan Scheme",
+    "provider": "Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Monthly financial assistance for eligible boy students continuing higher education after the specified government-school background.",
+    "educationLevels": ["Undergraduate", "Diploma", "ITI"],
+    "criteria": {
+      "genders": ["Boy/Man"],
+      "domiciles": ["Tamil Nadu"],
+      "schoolHistoryAny": ["Government Classes 6-12", "Government Aided Tamil Medium Classes 6-12"]
+    },
+    "benefits": "₹1,000 per month, subject to official scheme conditions.",
+    "documents": ["School study certificate", "Community certificate", "Income certificate", "Bank passbook", "Aadhaar card", "College admission proof"],
+    "officialUrl": "https://www.tn.gov.in/",
+    "applicationUrl": "https://umisdashboard.tnega.org/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-bc-post",
+    "name": "Tamil Nadu BC Post-Matric Scholarship",
+    "provider": "Backward Classes Welfare Department, Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Post-matric educational assistance for eligible Backward Class students.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["BC"]
+    },
+    "benefits": "Fees and other educational assistance as prescribed by the scheme.",
+    "documents": ["BC community certificate", "Income certificate where applicable", "Previous marksheet", "Admission proof", "Bank details"],
+    "officialUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://bcmbcmw.tn.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-mbc-dnc-post",
+    "name": "Tamil Nadu MBC/DNC Post-Matric Scholarship",
+    "provider": "Most Backward Classes and Denotified Communities Welfare Department, Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Educational assistance for eligible Most Backward Classes and Denotified Communities students.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["MBC", "DNC"]
+    },
+    "benefits": "Educational assistance according to official scheme conditions.",
+    "documents": ["Community certificate", "Previous marksheet", "Admission proof", "Bank details"],
+    "officialUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://bcmbcmw.tn.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-bcmbc-central-institutions",
+    "name": "Scholarship for BC/MBC/DNC Students in Central Government Institutions",
+    "provider": "Backward Classes Welfare Department, Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "Fee assistance for eligible Tamil Nadu native BC/MBC/DNC students studying in specified central educational institutions.",
+    "educationLevels": ["Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["BC", "MBC", "DNC"],
+      "maxIncome": 250000,
+      "institutionTypes": ["Central Government Institution"]
+    },
+    "benefits": "Eligible compulsory fees up to ₹2 lakh per year, subject to scheme conditions.",
+    "documents": ["Tamil Nadu nativity proof", "Community certificate", "Income certificate", "Admission proof", "Fee receipts", "Previous marksheet"],
+    "officialUrl": "https://bcmbcmw.tn.gov.in/welfschemes.htm",
+    "applicationUrl": "https://bcmbcmw.tn.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  },
+  {
+    "id": "tn-sc-st-special",
+    "name": "Tamil Nadu State Special Scholarship for SC/ST Students",
+    "provider": "Adi Dravidar and Tribal Welfare Department, Government of Tamil Nadu",
+    "category": "Tamil Nadu Government",
+    "description": "State educational assistance schemes for eligible SC/ST students.",
+    "educationLevels": ["Higher Secondary", "ITI", "Diploma", "Undergraduate", "Postgraduate"],
+    "criteria": {
+      "domiciles": ["Tamil Nadu"],
+      "communities": ["SC", "ST"]
+    },
+    "benefits": "Benefits vary by the applicable state scheme and course.",
+    "documents": ["Community certificate", "Previous marksheet", "Income certificate where applicable", "Admission proof", "Bank details"],
+    "officialUrl": "https://www.tn.gov.in/",
+    "applicationUrl": "https://www.tnesevai.tn.gov.in/",
+    "status": "Unverified",
+    "verificationStatus": "Needs verification"
+  }
+]
