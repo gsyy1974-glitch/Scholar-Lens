@@ -688,8 +688,8 @@
     "applicationUrl": "https://www.ugc.gov.in/",
     "status": "Unverified",
     "lastVerified": "2026-12-04",
-    "verificationStatus": "Needs verification"
-  }
+        "verificationStatus": "Needs verification"
+  },
 
   {
     "id": "central-yasasvi-school",
@@ -911,8 +911,8 @@
     "officialUrl": "https://www.bcmbcmw.tn.gov.in/welfschemes_minorities.htm",
     "applicationUrl": "https://www.bcmbcmw.tn.gov.in/",
     "status": "Unverified",
-    "lastVerified": "2026-12-04",
+        "lastVerified": "2026-12-04",
     "verificationStatus": "Needs verification"
   }
-
+]
 
