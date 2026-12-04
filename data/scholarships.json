@@ -173,10 +173,7 @@
     "status": "Unverified",
     "lastVerified": "2026-12-04",
     "verificationStatus": "Needs verification"
-  }
-]
-
-,
+    },
   {
     "id": "central-aicte-pragati-degree",
     "name": "AICTE Pragati Scholarship for Technical Degree",
@@ -453,8 +450,7 @@
     "status": "Unverified",
     "lastVerified": "2026-12-04",
     "verificationStatus": "Needs verification"
-  }
-
+    },
   {
     "id": "tn-cm-merit-sc-st",
     "name": "Chief Minister Merit Award for SC/ST/SCC Students",
