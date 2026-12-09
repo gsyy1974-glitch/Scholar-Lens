@@ -103,8 +103,14 @@ export function checkEligibility(
     }
   }
 
+ 
   if (criteria.maxIncome !== undefined) {
-    if (student.annualIncome > criteria.maxIncome) {
+    if (
+      !Number.isFinite(student.annualIncome) ||
+      student.annualIncome < 0
+    ) {
+      reasons.push("Enter your annual family income to check this scheme's income requirement.");
+    } else if (student.annualIncome > criteria.maxIncome) {
       reasons.push(
         `Recorded family income limit is ₹${criteria.maxIncome.toLocaleString("en-IN")}.`,
       );
@@ -113,13 +119,21 @@ export function checkEligibility(
     }
   }
 
+
+  
   if (criteria.minMarks !== undefined) {
-    if (student.marksPercentage < criteria.minMarks) {
+    if (
+      !Number.isFinite(student.marksPercentage) ||
+      student.marksPercentage < 0
+    ) {
+      reasons.push("Enter your previous examination marks to check this scheme's marks requirement.");
+    } else if (student.marksPercentage < criteria.minMarks) {
       reasons.push(`Minimum marks required: ${criteria.minMarks}%.`);
     } else {
       matchedConditions.push("Marks requirement matches");
     }
   }
+
 
   if (criteria.minDisabilityPercentage !== undefined) {
     if (
